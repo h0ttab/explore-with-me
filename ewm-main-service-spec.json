@@ -2578,7 +2578,7 @@
             "minLength": 6,
             "type": "string",
             "description": "Почтовый адрес",
-            "example": "ivan.petrov@practicummail.ru"
+            "example": "ivan.petrov@example.com"
           },
           "name": {
             "maxLength": 250,
@@ -2793,7 +2793,7 @@
           "email": {
             "type": "string",
             "description": "Почтовый адрес",
-            "example": "petrov.i@practicummail.ru"
+            "example": "petrov.i@example.com"
           },
           "id": {
             "type": "integer",
