@@ -1,32 +1,32 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Stat service API",
-    "version": "v0"
+    "title": "Telemetry & Statistics API",
+    "version": "v1.0"
   },
   "servers": [
     {
       "url": "http://localhost:9090",
-      "description": "Generated server url"
+      "description": "Stats Server URL"
     }
   ],
   "tags": [
     {
-      "name": "StatsController",
-      "description": "API для работы со статистикой посещений"
+      "name": "TelemetryController",
+      "description": "API for collecting and retrieving endpoint hit statistics"
     }
   ],
   "paths": {
     "/hit": {
       "post": {
         "tags": [
-          "StatsController"
+          "TelemetryController"
         ],
-        "summary": "Сохранение информации о том, что к эндпоинту был запрос",
-        "description": "Сохранение информации о том, что на uri конкретного сервиса был отправлен запрос пользователем. Название сервиса, uri и ip пользователя указаны в теле запроса.",
+        "summary": "Record an endpoint hit",
+        "description": "Records a user's request to a specific endpoint, storing the service name, URI, and user IP address.",
         "operationId": "hit",
         "requestBody": {
-          "description": "данные запроса",
+          "description": "Endpoint hit details",
           "content": {
             "application/json": {
               "schema": {
@@ -38,7 +38,7 @@
         },
         "responses": {
           "201": {
-            "description": "Информация сохранена"
+            "description": "Hit recorded successfully"
           }
         }
       }
@@ -46,15 +46,16 @@
     "/stats": {
       "get": {
         "tags": [
-          "StatsController"
+          "TelemetryController"
         ],
-        "summary": "Получение статистики по посещениям. Обратите внимание: значение даты и времени нужно закодировать (например используя java.net.URLEncoder.encode) ",
+        "summary": "Retrieve view statistics",
+        "description": "Fetches aggregated view statistics for specified URIs within a given timeframe.",
         "operationId": "getStats",
         "parameters": [
           {
             "name": "start",
             "in": "query",
-            "description": "Дата и время начала диапазона за который нужно выгрузить статистику (в формате \"yyyy-MM-dd HH:mm:ss\")",
+            "description": "Start date and time of the range (format: 'yyyy-MM-dd HH:mm:ss', URL-encoded)",
             "required": true,
             "schema": {
               "type": "string"
@@ -63,7 +64,7 @@
           {
             "name": "end",
             "in": "query",
-            "description": "Дата и время конца диапазона за который нужно выгрузить статистику (в формате \"yyyy-MM-dd HH:mm:ss\")",
+            "description": "End date and time of the range (format: 'yyyy-MM-dd HH:mm:ss', URL-encoded)",
             "required": true,
             "schema": {
               "type": "string"
@@ -72,7 +73,7 @@
           {
             "name": "uris",
             "in": "query",
-            "description": "Список uri для которых нужно выгрузить статистику",
+            "description": "List of URIs to fetch statistics for",
             "required": false,
             "schema": {
               "type": "array",
@@ -84,7 +85,7 @@
           {
             "name": "unique",
             "in": "query",
-            "description": "Нужно ли учитывать только уникальные посещения (только с уникальным ip)",
+            "description": "If true, counts only unique IP addresses",
             "required": false,
             "schema": {
               "type": "boolean",
@@ -94,7 +95,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Статистика собрана",
+            "description": "Statistics retrieved successfully",
             "content": {
               "application/json": {
                 "schema": {
@@ -117,30 +118,30 @@
         "properties": {
           "id": {
             "type": "integer",
-            "description": "Идентификатор записи",
+            "description": "Record identifier",
             "format": "int64",
             "readOnly": true,
             "example": 1
           },
           "app": {
             "type": "string",
-            "description": "Идентификатор сервиса для которого записывается информация",
+            "description": "Identifier of the service where the hit occurred",
             "example": "ewm-main-service"
           },
           "uri": {
             "type": "string",
-            "description": "URI для которого был осуществлен запрос",
+            "description": "Requested URI",
             "example": "/events/1"
           },
           "ip": {
             "type": "string",
-            "description": "IP-адрес пользователя, осуществившего запрос",
-            "example": "192.163.0.1"
+            "description": "IP address of the requester",
+            "example": "192.168.1.100"
           },
           "timestamp": {
             "type": "string",
-            "description": "Дата и время, когда был совершен запрос к эндпоинту (в формате \"yyyy-MM-dd HH:mm:ss\")",
-            "example": "2022-09-06 11:00:23"
+            "description": "Date and time of the request (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-09-06 11:00:23"
           }
         }
       },
@@ -149,19 +150,19 @@
         "properties": {
           "app": {
             "type": "string",
-            "description": "Название сервиса",
+            "description": "Service name",
             "example": "ewm-main-service"
           },
           "uri": {
             "type": "string",
-            "description": "URI сервиса",
+            "description": "Service URI",
             "example": "/events/1"
           },
           "hits": {
             "type": "integer",
-            "description": "Количество просмотров",
+            "description": "Number of views",
             "format": "int64",
-            "example": 6
+            "example": 42
           }
         }
       }

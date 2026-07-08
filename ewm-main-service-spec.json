@@ -1,58 +1,57 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "description": "Documentation \"Explore With Me\" API v1.0",
-    "title": "\"Explore With Me\" API сервер",
-    "version": "1.0"
+    "description": "Documentation for the 'Explore With Me' Core API",
+    "title": "Explore With Me API",
+    "version": "v1.0"
   },
   "servers": [
     {
-      "description": "Generated server url",
+      "description": "Main Service URL",
       "url": "http://localhost:8080"
     }
   ],
   "tags": [
     {
-      "description": "Публичный API для работы с подборками событий",
-      "name": "Public: Подборки событий"
+      "name": "Public: Event Compilations",
+      "description": "Public API for curated event compilations"
     },
     {
-      "description": "API для работы с категориями",
-      "name": "Admin: Категории"
+      "name": "Admin: Categories",
+      "description": "Administrative API for category management"
     },
     {
-      "description": "Закрытый API для работы с событиями",
-      "name": "Private: События"
+      "name": "Private: Events",
+      "description": "Private API for managing user's own events"
     },
     {
-      "description": "Публичный API для работы с категориями",
-      "name": "Public: Категории"
+      "name": "Public: Categories",
+      "description": "Public API for retrieving categories"
     },
     {
-      "description": "API для работы с событиями",
-      "name": "Admin: События"
+      "name": "Admin: Events",
+      "description": "Administrative API for global event management"
     },
     {
-      "description": "Публичный API для работы с событиями",
-      "name": "Public: События"
+      "name": "Public: Events",
+      "description": "Public API for discovering and searching events"
     },
     {
-      "description": "Закрытый API для работы с запросами текущего пользователя на участие в событиях",
-      "name": "Private: Запросы на участие"
+      "name": "Private: Participation Requests",
+      "description": "Private API for event participation requests"
     },
     {
-      "description": "API для работы с пользователями",
-      "name": "Admin: Пользователи"
+      "name": "Admin: Users",
+      "description": "Administrative API for user management"
     },
     {
-      "description": "API для работы с подборками событий",
-      "name": "Admin: Подборки событий"
+      "name": "Admin: Event Compilations",
+      "description": "Administrative API for managing compilations"
     }
   ],
   "paths": {
     "/admin/categories": {
       "post": {
-        "description": "Обратите внимание: имя категории должно быть уникальным",
         "operationId": "addCategory",
         "requestBody": {
           "content": {
@@ -62,7 +61,7 @@
               }
             }
           },
-          "description": "данные добавляемой категории",
+          "description": "Category data",
           "required": true
         },
         "responses": {
@@ -74,54 +73,27 @@
                 }
               }
             },
-            "description": "Категория добавлена"
+            "description": "Category created successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Field: name. Error: must not be blank. Value: null",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request - Invalid input data"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "CONFLICT",
-                  "reason": "Integrity constraint has been violated.",
-                  "message": "could not execute statement; SQL [n/a]; constraint [uq_category_name]; nested exception is org.hibernate.exception.ConstraintViolationException: could not execute statement",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Нарушение целостности данных"
+            "description": "Conflict - Data integrity violation (e.g., non-unique category name)"
           }
         },
-        "summary": "Добавление новой категории",
+        "summary": "Create a new category",
         "tags": [
-          "Admin: Категории"
+          "Admin: Categories"
         ]
       }
     },
     "/admin/categories/{catId}": {
       "delete": {
-        "description": "Обратите внимание: с категорией не должно быть связано ни одного события.",
         "operationId": "deleteCategory",
         "parameters": [
           {
-            "description": "id категории",
+            "description": "Category ID",
             "in": "path",
             "name": "catId",
             "required": true,
@@ -133,52 +105,25 @@
         ],
         "responses": {
           "204": {
-            "description": "Категория удалена"
+            "description": "Category deleted successfully"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Category with id=27 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Категория не найдена или недоступна"
+            "description": "Category not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "CONFLICT",
-                  "reason": "For the requested operation the conditions are not met.",
-                  "message": "The category is not empty",
-                  "timestamp": "2023-01-21 16:56:19"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Существуют события, связанные с категорией"
+            "description": "Conflict - Category is linked to existing events and cannot be deleted"
           }
         },
-        "summary": "Удаление категории",
+        "summary": "Delete a category",
         "tags": [
-          "Admin: Категории"
+          "Admin: Categories"
         ]
       },
       "patch": {
-        "description": "Обратите внимание: имя категории должно быть уникальным",
         "operationId": "updateCategory",
         "parameters": [
           {
-            "description": "id категории",
+            "description": "Category ID",
             "in": "path",
             "name": "catId",
             "required": true,
@@ -196,7 +141,7 @@
               }
             }
           },
-          "description": "Данные категории для изменения",
+          "description": "Updated category data",
           "required": true
         },
         "responses": {
@@ -208,44 +153,18 @@
                 }
               }
             },
-            "description": "Данные категории изменены"
+            "description": "Category updated successfully"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Category with id=27 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Категория не найдена или недоступна"
+            "description": "Category not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "CONFLICT",
-                  "reason": "Integrity constraint has been violated.",
-                  "message": "could not execute statement; SQL [n/a]; constraint [uq_category_name]; nested exception is org.hibernate.exception.ConstraintViolationException: could not execute statement",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Нарушение целостности данных"
+            "description": "Conflict - Category name already exists"
           }
         },
-        "summary": "Изменение категории",
+        "summary": "Update a category",
         "tags": [
-          "Admin: Категории"
+          "Admin: Categories"
         ]
       }
     },
@@ -260,7 +179,7 @@
               }
             }
           },
-          "description": "данные новой подборки",
+          "description": "Compilation data",
           "required": true
         },
         "responses": {
@@ -272,44 +191,18 @@
                 }
               }
             },
-            "description": "Подборка добавлена"
+            "description": "Compilation created successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Field: title. Error: must not be blank. Value: null",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request - Invalid input data"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "CONFLICT",
-                  "reason": "Integrity constraint has been violated.",
-                  "message": "could not execute statement; SQL [n/a]; constraint [uq_compilation_name]; nested exception is org.hibernate.exception.ConstraintViolationException: could not execute statement",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Нарушение целостности данных"
+            "description": "Conflict - Data integrity violation"
           }
         },
-        "summary": "Добавление новой подборки (подборка может не содержать событий)",
+        "summary": "Create a new event compilation",
         "tags": [
-          "Admin: Подборки событий"
+          "Admin: Event Compilations"
         ]
       }
     },
@@ -318,7 +211,7 @@
         "operationId": "deleteCompilation",
         "parameters": [
           {
-            "description": "id подборки",
+            "description": "Compilation ID",
             "in": "path",
             "name": "compId",
             "required": true,
@@ -330,35 +223,22 @@
         ],
         "responses": {
           "204": {
-            "description": "Подборка удалена"
+            "description": "Compilation deleted successfully"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Compilation with id=11 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Подборка не найдена или недоступна"
+            "description": "Compilation not found"
           }
         },
-        "summary": "Удаление подборки",
+        "summary": "Delete an event compilation",
         "tags": [
-          "Admin: Подборки событий"
+          "Admin: Event Compilations"
         ]
       },
       "patch": {
         "operationId": "updateCompilation",
         "parameters": [
           {
-            "description": "id подборки",
+            "description": "Compilation ID",
             "in": "path",
             "name": "compId",
             "required": true,
@@ -376,7 +256,7 @@
               }
             }
           },
-          "description": "данные для обновления подборки",
+          "description": "Data to update the compilation",
           "required": true
         },
         "responses": {
@@ -388,38 +268,25 @@
                 }
               }
             },
-            "description": "Подборка обновлена"
+            "description": "Compilation updated successfully"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Category with id=27 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Подборка не найдена или недоступна"
+            "description": "Compilation not found"
           }
         },
-        "summary": "Обновить информацию о подборке",
+        "summary": "Update an event compilation",
         "tags": [
-          "Admin: Подборки событий"
+          "Admin: Event Compilations"
         ]
       }
     },
     "/admin/events": {
       "get": {
-        "description": "Эндпоинт возвращает полную информацию обо всех событиях подходящих под переданные условия\n\nВ случае, если по заданным фильтрам не найдено ни одного события, возвращает пустой список",
-        "operationId": "getEvents_2",
+        "description": "Retrieves comprehensive information about all events matching the specified criteria. Returns an empty list if no matches are found.",
+        "operationId": "getEventsAdmin",
         "parameters": [
           {
-            "description": "список id пользователей, чьи события нужно найти",
+            "description": "List of user IDs (initiators)",
             "in": "query",
             "name": "users",
             "required": false,
@@ -432,7 +299,7 @@
             }
           },
           {
-            "description": "список состояний в которых находятся искомые события",
+            "description": "List of event states (e.g., PENDING, PUBLISHED, CANCELED)",
             "in": "query",
             "name": "states",
             "required": false,
@@ -444,7 +311,7 @@
             }
           },
           {
-            "description": "список id категорий в которых будет вестись поиск",
+            "description": "List of category IDs",
             "in": "query",
             "name": "categories",
             "required": false,
@@ -457,7 +324,7 @@
             }
           },
           {
-            "description": "дата и время не раньше которых должно произойти событие",
+            "description": "Start date for filtering events",
             "in": "query",
             "name": "rangeStart",
             "required": false,
@@ -466,7 +333,7 @@
             }
           },
           {
-            "description": "дата и время не позже которых должно произойти событие",
+            "description": "End date for filtering events",
             "in": "query",
             "name": "rangeEnd",
             "required": false,
@@ -475,7 +342,7 @@
             }
           },
           {
-            "description": "количество событий, которые нужно пропустить для формирования текущего набора",
+            "description": "Pagination offset",
             "in": "query",
             "name": "from",
             "required": false,
@@ -487,7 +354,7 @@
             }
           },
           {
-            "description": "количество событий в наборе",
+            "description": "Pagination limit",
             "in": "query",
             "name": "size",
             "required": false,
@@ -510,38 +377,25 @@
                 }
               }
             },
-            "description": "События найдены"
+            "description": "Events retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type int; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request - Invalid query parameters"
           }
         },
-        "summary": "Поиск событий",
+        "summary": "Search events (Admin)",
         "tags": [
-          "Admin: События"
+          "Admin: Events"
         ]
       }
     },
     "/admin/events/{eventId}": {
       "patch": {
-        "description": "Редактирование данных любого события администратором. Валидация данных не требуется.\nОбратите внимание:\n - дата начала изменяемого события должна быть не ранее чем за час от даты публикации. (Ожидается код ошибки 409)\n- событие можно публиковать, только если оно в состоянии ожидания публикации (Ожидается код ошибки 409)\n- событие можно отклонить, только если оно еще не опубликовано (Ожидается код ошибки 409)",
-        "operationId": "updateEvent_1",
+        "description": "Allows administrators to edit any event details and manage its lifecycle state (publish or reject).",
+        "operationId": "updateEventAdmin",
         "parameters": [
           {
-            "description": "id события",
+            "description": "Event ID",
             "in": "path",
             "name": "eventId",
             "required": true,
@@ -559,7 +413,7 @@
               }
             }
           },
-          "description": "Данные для изменения информации о событии",
+          "description": "Updated event data",
           "required": true
         },
         "responses": {
@@ -571,54 +425,28 @@
                 }
               }
             },
-            "description": "Событие отредактировано"
+            "description": "Event updated successfully"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Event with id=2 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не найдено или недоступно"
+            "description": "Event not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "FORBIDDEN",
-                  "reason": "For the requested operation the conditions are not met.",
-                  "message": "Cannot publish the event because it's not in the right state: PUBLISHED",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не удовлетворяет правилам редактирования"
+            "description": "Conflict - Cannot publish/reject event due to current state or time constraints"
           }
         },
-        "summary": "Редактирование данных события и его статуса (отклонение/публикация).",
+        "summary": "Edit an event and its status (Admin)",
         "tags": [
-          "Admin: События"
+          "Admin: Events"
         ]
       }
     },
     "/admin/users": {
       "get": {
-        "description": "Возвращает информацию обо всех пользователях (учитываются параметры ограничения выборки), либо о конкретных (учитываются указанные идентификаторы)\n\nВ случае, если по заданным фильтрам не найдено ни одного пользователя, возвращает пустой список",
+        "description": "Retrieves information about all users, optionally filtered by IDs and paginated.",
         "operationId": "getUsers",
         "parameters": [
           {
-            "description": "id пользователей",
+            "description": "List of user IDs to filter by",
             "in": "query",
             "name": "ids",
             "required": false,
@@ -631,7 +459,7 @@
             }
           },
           {
-            "description": "количество элементов, которые нужно пропустить для формирования текущего набора",
+            "description": "Pagination offset",
             "in": "query",
             "name": "from",
             "required": false,
@@ -643,7 +471,7 @@
             }
           },
           {
-            "description": "количество элементов в наборе",
+            "description": "Pagination limit",
             "in": "query",
             "name": "size",
             "required": false,
@@ -666,28 +494,15 @@
                 }
               }
             },
-            "description": "Пользователи найдены"
+            "description": "Users retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type int; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request - Invalid query parameters"
           }
         },
-        "summary": "Получение информации о пользователях",
+        "summary": "Get users",
         "tags": [
-          "Admin: Пользователи"
+          "Admin: Users"
         ]
       },
       "post": {
@@ -700,7 +515,7 @@
               }
             }
           },
-          "description": "Данные добавляемого пользователя",
+          "description": "New user data",
           "required": true
         },
         "responses": {
@@ -712,53 +527,27 @@
                 }
               }
             },
-            "description": "Пользователь зарегистрирован"
+            "description": "User created successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Field: name. Error: must not be blank. Value: null",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request - Invalid input data"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "CONFLICT",
-                  "reason": "Integrity constraint has been violated.",
-                  "message": "could not execute statement; SQL [n/a]; constraint [uq_email]; nested exception is org.hibernate.exception.ConstraintViolationException: could not execute statement",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Нарушение целостности данных"
+            "description": "Conflict - Email already exists"
           }
         },
-        "summary": "Добавление нового пользователя",
+        "summary": "Register a new user",
         "tags": [
-          "Admin: Пользователи"
+          "Admin: Users"
         ]
       }
     },
     "/admin/users/{userId}": {
       "delete": {
-        "operationId": "delete",
+        "operationId": "deleteUser",
         "parameters": [
           {
-            "description": "id пользователя",
+            "description": "User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -770,38 +559,25 @@
         ],
         "responses": {
           "204": {
-            "description": "Пользователь удален"
+            "description": "User deleted successfully"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "User with id=555 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Пользователь не найден или недоступен"
+            "description": "User not found"
           }
         },
-        "summary": "Удаление пользователя",
+        "summary": "Delete a user",
         "tags": [
-          "Admin: Пользователи"
+          "Admin: Users"
         ]
       }
     },
     "/categories": {
       "get": {
-        "description": "В случае, если по заданным фильтрам не найдено ни одной категории, возвращает пустой список",
-        "operationId": "getCategories",
+        "description": "Retrieves a paginated list of categories.",
+        "operationId": "getCategoriesPublic",
         "parameters": [
           {
-            "description": "количество категорий, которые нужно пропустить для формирования текущего набора",
+            "description": "Pagination offset",
             "in": "query",
             "name": "from",
             "required": false,
@@ -813,7 +589,7 @@
             }
           },
           {
-            "description": "количество категорий в наборе",
+            "description": "Pagination limit",
             "in": "query",
             "name": "size",
             "required": false,
@@ -836,38 +612,24 @@
                 }
               }
             },
-            "description": "Категории найдены"
+            "description": "Categories retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type int; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           }
         },
-        "summary": "Получение категорий",
+        "summary": "Get categories",
         "tags": [
-          "Public: Категории"
+          "Public: Categories"
         ]
       }
     },
     "/categories/{catId}": {
       "get": {
-        "description": "В случае, если категории с заданным id не найдено, возвращает статус код 404",
-        "operationId": "getCategory",
+        "operationId": "getCategoryById",
         "parameters": [
           {
-            "description": "id категории",
+            "description": "Category ID",
             "in": "path",
             "name": "catId",
             "required": true,
@@ -886,54 +648,27 @@
                 }
               }
             },
-            "description": "Категория найдена"
+            "description": "Category retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type long; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Category with id=19 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Категория не найдена или недоступна"
+            "description": "Category not found"
           }
         },
-        "summary": "Получение информации о категории по её идентификатору",
+        "summary": "Get category details by ID",
         "tags": [
-          "Public: Категории"
+          "Public: Categories"
         ]
       }
     },
     "/compilations": {
       "get": {
-        "description": "В случае, если по заданным фильтрам не найдено ни одной подборки, возвращает пустой список",
-        "operationId": "getCompilations",
+        "operationId": "getCompilationsPublic",
         "parameters": [
           {
-            "description": "искать только закрепленные/не закрепленные подборки",
+            "description": "Filter by pinned status",
             "in": "query",
             "name": "pinned",
             "required": false,
@@ -942,7 +677,7 @@
             }
           },
           {
-            "description": "количество элементов, которые нужно пропустить для формирования текущего набора",
+            "description": "Pagination offset",
             "in": "query",
             "name": "from",
             "required": false,
@@ -954,7 +689,7 @@
             }
           },
           {
-            "description": "количество элементов в наборе",
+            "description": "Pagination limit",
             "in": "query",
             "name": "size",
             "required": false,
@@ -977,38 +712,24 @@
                 }
               }
             },
-            "description": "Найдены подборки событий"
+            "description": "Compilations retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type int; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           }
         },
-        "summary": "Получение подборок событий",
+        "summary": "Get event compilations",
         "tags": [
-          "Public: Подборки событий"
+          "Public: Event Compilations"
         ]
       }
     },
     "/compilations/{compId}": {
       "get": {
-        "description": "В случае, если подборки с заданным id не найдено, возвращает статус код 404",
-        "operationId": "getCompilation",
+        "operationId": "getCompilationById",
         "parameters": [
           {
-            "description": "id подборки",
+            "description": "Compilation ID",
             "in": "path",
             "name": "compId",
             "required": true,
@@ -1027,54 +748,28 @@
                 }
               }
             },
-            "description": "Подборка событий найдена"
+            "description": "Compilation retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type long; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Compilation with id=84 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Подборка не найдена или недоступна"
+            "description": "Compilation not found"
           }
         },
-        "summary": "Получение подборки событий по его id",
+        "summary": "Get compilation details by ID",
         "tags": [
-          "Public: Подборки событий"
+          "Public: Event Compilations"
         ]
       }
     },
     "/events": {
       "get": {
-        "description": "Обратите внимание: \n- это публичный эндпоинт, соответственно в выдаче должны быть только опубликованные события\n- текстовый поиск (по аннотации и подробному описанию) должен быть без учета регистра букв\n- если в запросе не указан диапазон дат [rangeStart-rangeEnd], то нужно выгружать события, которые произойдут позже текущей даты и времени\n- информация о каждом событии должна включать в себя количество просмотров и количество уже одобренных заявок на участие\n- информацию о том, что по этому эндпоинту был осуществлен и обработан запрос, нужно сохранить в сервисе статистики\n\nВ случае, если по заданным фильтрам не найдено ни одного события, возвращает пустой список",
-        "operationId": "getEvents_1",
+        "description": "Searches for published events using text, categories, dates, and availability. Sorts the results by date, views, or ratings. If date bounds are omitted, fetches upcoming events by default.",
+        "operationId": "getEventsPublic",
         "parameters": [
           {
-            "description": "текст для поиска в содержимом аннотации и подробном описании события",
+            "description": "Text to search in annotation and description (case-insensitive)",
             "in": "query",
             "name": "text",
             "required": false,
@@ -1085,7 +780,7 @@
             }
           },
           {
-            "description": "список идентификаторов категорий в которых будет вестись поиск",
+            "description": "List of category IDs to filter by",
             "in": "query",
             "name": "categories",
             "required": false,
@@ -1098,7 +793,7 @@
             }
           },
           {
-            "description": "поиск только платных/бесплатных событий",
+            "description": "Filter by paid/free events",
             "in": "query",
             "name": "paid",
             "required": false,
@@ -1107,7 +802,7 @@
             }
           },
           {
-            "description": "дата и время не раньше которых должно произойти событие",
+            "description": "Start date for filtering events",
             "in": "query",
             "name": "rangeStart",
             "required": false,
@@ -1116,7 +811,7 @@
             }
           },
           {
-            "description": "дата и время не позже которых должно произойти событие",
+            "description": "End date for filtering events",
             "in": "query",
             "name": "rangeEnd",
             "required": false,
@@ -1125,7 +820,7 @@
             }
           },
           {
-            "description": "только события у которых не исчерпан лимит запросов на участие",
+            "description": "Exclude events where participant limits have been reached",
             "in": "query",
             "name": "onlyAvailable",
             "required": false,
@@ -1135,7 +830,7 @@
             }
           },
           {
-            "description": "Вариант сортировки: по дате события или по количеству просмотров",
+            "description": "Sorting criteria",
             "in": "query",
             "name": "sort",
             "required": false,
@@ -1143,12 +838,13 @@
               "type": "string",
               "enum": [
                 "EVENT_DATE",
-                "VIEWS"
+                "VIEWS",
+                "RATING"
               ]
             }
           },
           {
-            "description": "количество событий, которые нужно пропустить для формирования текущего набора",
+            "description": "Pagination offset",
             "in": "query",
             "name": "from",
             "required": false,
@@ -1160,7 +856,7 @@
             }
           },
           {
-            "description": "количество событий в наборе",
+            "description": "Pagination limit",
             "in": "query",
             "name": "size",
             "required": false,
@@ -1183,38 +879,25 @@
                 }
               }
             },
-            "description": "События найдены"
+            "description": "Events retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Event must be published",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request - Invalid query parameters"
           }
         },
-        "summary": "Получение событий с возможностью фильтрации",
+        "summary": "Search and filter published events",
         "tags": [
-          "Public: События"
+          "Public: Events"
         ]
       }
     },
     "/events/{id}": {
       "get": {
-        "description": "Обратите внимание:\n- событие должно быть опубликовано\n- информация о событии должна включать в себя количество просмотров и количество подтвержденных запросов\n- информацию о том, что по этому эндпоинту был осуществлен и обработан запрос, нужно сохранить в сервисе статистики\n\nВ случае, если события с заданным id не найдено, возвращает статус код 404",
-        "operationId": "getEvent_1",
+        "description": "Retrieves comprehensive information about a published event, including dynamic views and confirmed participation requests.",
+        "operationId": "getEventByIdPublic",
         "parameters": [
           {
-            "description": "id события",
+            "description": "Event ID",
             "in": "path",
             "name": "id",
             "required": true,
@@ -1233,54 +916,27 @@
                 }
               }
             },
-            "description": "Событие найдено"
+            "description": "Event retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type int; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Event with id=13 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не найдено или недоступно"
+            "description": "Event not found or not published yet"
           }
         },
-        "summary": "Получение подробной информации об опубликованном событии по его идентификатору",
+        "summary": "Get full details of a published event",
         "tags": [
-          "Public: События"
+          "Public: Events"
         ]
       }
     },
     "/users/{userId}/events": {
       "get": {
-        "description": "В случае, если по заданным фильтрам не найдено ни одного события, возвращает пустой список",
-        "operationId": "getEvents",
+        "operationId": "getUserEvents",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1290,7 +946,7 @@
             }
           },
           {
-            "description": "количество элементов, которые нужно пропустить для формирования текущего набора",
+            "description": "Pagination offset",
             "in": "query",
             "name": "from",
             "required": false,
@@ -1302,7 +958,7 @@
             }
           },
           {
-            "description": "количество элементов в наборе",
+            "description": "Pagination limit",
             "in": "query",
             "name": "size",
             "required": false,
@@ -1325,36 +981,22 @@
                 }
               }
             },
-            "description": "События найдены"
+            "description": "Events retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type int; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           }
         },
-        "summary": "Получение событий, добавленных текущим пользователем",
+        "summary": "Get events created by the current user",
         "tags": [
-          "Private: События"
+          "Private: Events"
         ]
       },
       "post": {
-        "description": "Обратите внимание: дата и время на которые намечено событие не может быть раньше, чем через два часа от текущего момента",
-        "operationId": "addEvent",
+        "operationId": "createEvent",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1372,7 +1014,7 @@
               }
             }
           },
-          "description": "данные добавляемого события",
+          "description": "Event data",
           "required": true
         },
         "responses": {
@@ -1384,54 +1026,27 @@
                 }
               }
             },
-            "description": "Событие добавлено"
+            "description": "Event created successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Field: category. Error: must not be blank. Value: null",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request - Invalid input data"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "FORBIDDEN",
-                  "reason": "For the requested operation the conditions are not met.",
-                  "message": "Field: eventDate. Error: должно содержать дату, которая еще не наступила. Value: 2020-12-31T15:10:05",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не удовлетворяет правилам создания"
+            "description": "Conflict - Event creation rules violated (e.g., date is too soon)"
           }
         },
-        "summary": "Добавление нового события",
+        "summary": "Create a new event",
         "tags": [
-          "Private: События"
+          "Private: Events"
         ]
       }
     },
     "/users/{userId}/events/{eventId}": {
       "get": {
-        "description": "В случае, если события с заданным id не найдено, возвращает статус код 404",
-        "operationId": "getEvent",
+        "operationId": "getUserEventById",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1441,7 +1056,7 @@
             }
           },
           {
-            "description": "id события",
+            "description": "Event ID",
             "in": "path",
             "name": "eventId",
             "required": true,
@@ -1460,52 +1075,26 @@
                 }
               }
             },
-            "description": "Событие найдено"
+            "description": "Event retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type long; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Event with id=13 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не найдено или недоступно"
+            "description": "Event not found"
           }
         },
-        "summary": "Получение полной информации о событии добавленном текущим пользователем",
+        "summary": "Get full details of a specific event created by the user",
         "tags": [
-          "Private: События"
+          "Private: Events"
         ]
       },
       "patch": {
-        "description": "Обратите внимание:\n- изменить можно только отмененные события или события в состоянии ожидания модерации (Ожидается код ошибки 409)\n- дата и время на которые намечено событие не может быть раньше, чем через два часа от текущего момента (Ожидается код ошибки 409)\n",
-        "operationId": "updateEvent",
+        "description": "Updates event details. Allowed only for events in PENDING or CANCELED states.",
+        "operationId": "updateUserEvent",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1515,7 +1104,7 @@
             }
           },
           {
-            "description": "id редактируемого события",
+            "description": "Event ID",
             "in": "path",
             "name": "eventId",
             "required": true,
@@ -1533,7 +1122,7 @@
               }
             }
           },
-          "description": "Новые данные события",
+          "description": "Updated event data",
           "required": true
         },
         "responses": {
@@ -1545,70 +1134,30 @@
                 }
               }
             },
-            "description": "Событие обновлено"
+            "description": "Event updated successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Event must not be published",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Event with id=283 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не найдено или недоступно"
+            "description": "Event not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "FORBIDDEN",
-                  "reason": "For the requested operation the conditions are not met.",
-                  "message": "Only pending or canceled events can be changed",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не удовлетворяет правилам редактирования"
+            "description": "Conflict - Cannot update published event or time constraints violated"
           }
         },
-        "summary": "Изменение события добавленного текущим пользователем",
+        "summary": "Update an event created by the user",
         "tags": [
-          "Private: События"
+          "Private: Events"
         ]
       }
     },
     "/users/{userId}/events/{eventId}/requests": {
       "get": {
-        "description": "В случае, если по заданным фильтрам не найдено ни одной заявки, возвращает пустой список",
-        "operationId": "getEventParticipants",
+        "operationId": "getEventParticipationRequests",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID (Event Initiator)",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1618,7 +1167,7 @@
             }
           },
           {
-            "description": "id события",
+            "description": "Event ID",
             "in": "path",
             "name": "eventId",
             "required": true,
@@ -1640,36 +1189,23 @@
                 }
               }
             },
-            "description": "Найдены запросы на участие"
+            "description": "Participation requests retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type int; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           }
         },
-        "summary": "Получение информации о запросах на участие в событии текущего пользователя",
+        "summary": "Get all participation requests for a specific event",
         "tags": [
-          "Private: События"
+          "Private: Events"
         ]
       },
       "patch": {
-        "description": "Обратите внимание:\n- если для события лимит заявок равен 0 или отключена пре-модерация заявок, то подтверждение заявок не требуется\n- нельзя подтвердить заявку, если уже достигнут лимит по заявкам на данное событие (Ожидается код ошибки 409)\n- статус можно изменить только у заявок, находящихся в состоянии ожидания (Ожидается код ошибки 409)\n- если при подтверждении данной заявки, лимит заявок для события исчерпан, то все неподтверждённые заявки необходимо отклонить",
-        "operationId": "changeRequestStatus",
+        "description": "Approve or reject participation requests in bulk. Subject to participant limits and event moderation rules.",
+        "operationId": "changeParticipationRequestStatus",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID (Event Initiator)",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1679,7 +1215,7 @@
             }
           },
           {
-            "description": "id события текущего пользователя",
+            "description": "Event ID",
             "in": "path",
             "name": "eventId",
             "required": true,
@@ -1697,7 +1233,7 @@
               }
             }
           },
-          "description": "Новый статус для заявок на участие в событии текущего пользователя",
+          "description": "Status update payload",
           "required": true
         },
         "responses": {
@@ -1709,70 +1245,30 @@
                 }
               }
             },
-            "description": "Статус заявок изменён"
+            "description": "Request statuses updated successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Request must have status PENDING",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Event with id=321 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не найдено или недоступно"
+            "description": "Event not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "CONFLICT",
-                  "reason": "For the requested operation the conditions are not met.",
-                  "message": "The participant limit has been reached",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Достигнут лимит одобренных заявок"
+            "description": "Conflict - Participant limit reached or invalid request state"
           }
         },
-        "summary": "Изменение статуса (подтверждена, отменена) заявок на участие в событии текущего пользователя",
+        "summary": "Change status of participation requests",
         "tags": [
-          "Private: События"
+          "Private: Events"
         ]
       }
     },
     "/users/{userId}/requests": {
       "get": {
-        "description": "В случае, если по заданным фильтрам не найдено ни одной заявки, возвращает пустой список",
-        "operationId": "getUserRequests",
+        "operationId": "getUserParticipationRequests",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1794,52 +1290,26 @@
                 }
               }
             },
-            "description": "Найдены запросы на участие"
+            "description": "Requests retrieved successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type long; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "User with id=11 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Пользователь не найден"
+            "description": "User not found"
           }
         },
-        "summary": "Получение информации о заявках текущего пользователя на участие в чужих событиях",
+        "summary": "Get participation requests created by the user",
         "tags": [
-          "Private: Запросы на участие"
+          "Private: Participation Requests"
         ]
       },
       "post": {
-        "description": "Обратите внимание:\n- нельзя добавить повторный запрос  (Ожидается код ошибки 409)\n- инициатор события не может добавить запрос на участие в своём событии (Ожидается код ошибки 409)\n- нельзя участвовать в неопубликованном событии (Ожидается код ошибки 409)\n- если у события достигнут лимит запросов на участие - необходимо вернуть ошибку  (Ожидается код ошибки 409)\n- если для события отключена пре-модерация запросов на участие, то запрос должен автоматически перейти в состояние подтвержденного",
+        "description": "Creates a participation request for an event. Subject to participant limits and moderation settings.",
         "operationId": "addParticipationRequest",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1849,7 +1319,7 @@
             }
           },
           {
-            "description": "id события",
+            "description": "Event ID",
             "in": "query",
             "name": "eventId",
             "required": true,
@@ -1868,69 +1338,30 @@
                 }
               }
             },
-            "description": "Заявка создана"
+            "description": "Participation request created successfully"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "BAD_REQUEST",
-                  "reason": "Incorrectly made request.",
-                  "message": "Failed to convert value of type java.lang.String to required type long; nested exception is java.lang.NumberFormatException: For input string: ad",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос составлен некорректно"
+            "description": "Bad Request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Event with id=13 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Событие не найдено или недоступно"
+            "description": "Event not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "CONFLICT",
-                  "reason": "Integrity constraint has been violated.",
-                  "message": "could not execute statement; SQL [n/a]; constraint [uq_request]; nested exception is org.hibernate.exception.ConstraintViolationException: could not execute statement",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Нарушение целостности данных"
+            "description": "Conflict - Request already exists, initiator trying to participate in own event, or event not published"
           }
         },
-        "summary": "Добавление запроса от текущего пользователя на участие в событии",
+        "summary": "Create a participation request for an event",
         "tags": [
-          "Private: Запросы на участие"
+          "Private: Participation Requests"
         ]
       }
     },
     "/users/{userId}/requests/{requestId}/cancel": {
       "patch": {
-        "operationId": "cancelRequest",
+        "operationId": "cancelUserRequest",
         "parameters": [
           {
-            "description": "id текущего пользователя",
+            "description": "Current User ID",
             "in": "path",
             "name": "userId",
             "required": true,
@@ -1940,7 +1371,7 @@
             }
           },
           {
-            "description": "id запроса на участие",
+            "description": "Participation Request ID",
             "in": "path",
             "name": "requestId",
             "required": true,
@@ -1959,28 +1390,15 @@
                 }
               }
             },
-            "description": "Заявка отменена"
+            "description": "Request canceled successfully"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "status": "NOT_FOUND",
-                  "reason": "The required object was not found.",
-                  "message": "Request with id=2727 was not found",
-                  "timestamp": "2022-09-07 09:10:50"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Запрос не найден или недоступен"
+            "description": "Request not found"
           }
         },
-        "summary": "Отмена своего запроса на участие в событии",
+        "summary": "Cancel a user's own participation request",
         "tags": [
-          "Private: Запросы на участие"
+          "Private: Participation Requests"
         ]
       }
     }
@@ -1992,106 +1410,34 @@
         "properties": {
           "errors": {
             "type": "array",
-            "description": "Список стектрейсов или описания ошибок",
+            "description": "List of stack traces or detailed error descriptions",
             "example": [],
             "items": {
-              "type": "string",
-              "description": "Список стектрейсов или описания ошибок",
-              "example": "[]"
+              "type": "string"
             }
           },
           "message": {
             "type": "string",
-            "description": "Сообщение об ошибке",
+            "description": "Error message",
             "example": "Only pending or canceled events can be changed"
           },
           "reason": {
             "type": "string",
-            "description": "Общее описание причины ошибки",
+            "description": "General reason for the error",
             "example": "For the requested operation the conditions are not met."
           },
           "status": {
             "type": "string",
-            "description": "Код статуса HTTP-ответа",
-            "example": "FORBIDDEN",
-            "enum": [
-              "100 CONTINUE",
-              "101 SWITCHING_PROTOCOLS",
-              "102 PROCESSING",
-              "103 CHECKPOINT",
-              "200 OK",
-              "201 CREATED",
-              "202 ACCEPTED",
-              "203 NON_AUTHORITATIVE_INFORMATION",
-              "204 NO_CONTENT",
-              "205 RESET_CONTENT",
-              "206 PARTIAL_CONTENT",
-              "207 MULTI_STATUS",
-              "208 ALREADY_REPORTED",
-              "226 IM_USED",
-              "300 MULTIPLE_CHOICES",
-              "301 MOVED_PERMANENTLY",
-              "302 FOUND",
-              "302 MOVED_TEMPORARILY",
-              "303 SEE_OTHER",
-              "304 NOT_MODIFIED",
-              "305 USE_PROXY",
-              "307 TEMPORARY_REDIRECT",
-              "308 PERMANENT_REDIRECT",
-              "400 BAD_REQUEST",
-              "401 UNAUTHORIZED",
-              "402 PAYMENT_REQUIRED",
-              "403 FORBIDDEN",
-              "404 NOT_FOUND",
-              "405 METHOD_NOT_ALLOWED",
-              "406 NOT_ACCEPTABLE",
-              "407 PROXY_AUTHENTICATION_REQUIRED",
-              "408 REQUEST_TIMEOUT",
-              "409 CONFLICT",
-              "410 GONE",
-              "411 LENGTH_REQUIRED",
-              "412 PRECONDITION_FAILED",
-              "413 PAYLOAD_TOO_LARGE",
-              "413 REQUEST_ENTITY_TOO_LARGE",
-              "414 URI_TOO_LONG",
-              "414 REQUEST_URI_TOO_LONG",
-              "415 UNSUPPORTED_MEDIA_TYPE",
-              "416 REQUESTED_RANGE_NOT_SATISFIABLE",
-              "417 EXPECTATION_FAILED",
-              "418 I_AM_A_TEAPOT",
-              "419 INSUFFICIENT_SPACE_ON_RESOURCE",
-              "420 METHOD_FAILURE",
-              "421 DESTINATION_LOCKED",
-              "422 UNPROCESSABLE_ENTITY",
-              "423 LOCKED",
-              "424 FAILED_DEPENDENCY",
-              "425 TOO_EARLY",
-              "426 UPGRADE_REQUIRED",
-              "428 PRECONDITION_REQUIRED",
-              "429 TOO_MANY_REQUESTS",
-              "431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-              "451 UNAVAILABLE_FOR_LEGAL_REASONS",
-              "500 INTERNAL_SERVER_ERROR",
-              "501 NOT_IMPLEMENTED",
-              "502 BAD_GATEWAY",
-              "503 SERVICE_UNAVAILABLE",
-              "504 GATEWAY_TIMEOUT",
-              "505 HTTP_VERSION_NOT_SUPPORTED",
-              "506 VARIANT_ALSO_NEGOTIATES",
-              "507 INSUFFICIENT_STORAGE",
-              "508 LOOP_DETECTED",
-              "509 BANDWIDTH_LIMIT_EXCEEDED",
-              "510 NOT_EXTENDED",
-              "511 NETWORK_AUTHENTICATION_REQUIRED"
-            ]
+            "description": "HTTP status code name",
+            "example": "FORBIDDEN"
           },
           "timestamp": {
             "type": "string",
-            "description": "Дата и время когда произошла ошибка (в формате \"yyyy-MM-dd HH:mm:ss\")",
-            "example": "2022-06-09 06:27:23"
+            "description": "Date and time of the error (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-06-09 06:27:23"
           }
         },
-        "description": "Сведения об ошибке"
+        "description": "Standardized API Error Response"
       },
       "CategoryDto": {
         "required": [
@@ -2101,7 +1447,7 @@
         "properties": {
           "id": {
             "type": "integer",
-            "description": "Идентификатор категории",
+            "description": "Category identifier",
             "format": "int64",
             "readOnly": true,
             "example": 1
@@ -2110,11 +1456,11 @@
             "maxLength": 50,
             "minLength": 1,
             "type": "string",
-            "description": "Название категории",
-            "example": "Концерты"
+            "description": "Category name",
+            "example": "Tech Conferences"
           }
         },
-        "description": "Категория"
+        "description": "Category Details"
       },
       "CompilationDto": {
         "required": [
@@ -2127,65 +1473,29 @@
           "events": {
             "uniqueItems": true,
             "type": "array",
-            "description": "Список событий входящих в подборку",
-            "example": [
-              {
-                "annotation": "Эксклюзивность нашего шоу гарантирует привлечение максимальной зрительской аудитории",
-                "category": {
-                  "id": 1,
-                  "name": "Концерты"
-                },
-                "confirmedRequests": 5,
-                "eventDate": "2024-03-10 14:30:00",
-                "id": 1,
-                "initiator": {
-                  "id": 3,
-                  "name": "Фёдоров Матвей"
-                },
-                "paid": true,
-                "title": "Знаменитое шоу 'Летающая кукуруза'",
-                "views": 999
-              },
-              {
-                "annotation": "За почти три десятилетия группа 'Java Core' закрепились на сцене как группа, объединяющая поколения.",
-                "category": {
-                  "id": 1,
-                  "name": "Концерты"
-                },
-                "confirmedRequests": 555,
-                "eventDate": "2025-09-13 21:00:00",
-                "id": 1,
-                "initiator": {
-                  "id": 3,
-                  "name": "Паша Петров"
-                },
-                "paid": true,
-                "title": "Концерт рок-группы 'Java Core'",
-                "views": 991
-              }
-            ],
+            "description": "List of events included in the compilation",
             "items": {
               "$ref": "#/components/schemas/EventShortDto"
             }
           },
           "id": {
             "type": "integer",
-            "description": "Идентификатор",
+            "description": "Compilation identifier",
             "format": "int64",
             "example": 1
           },
           "pinned": {
             "type": "boolean",
-            "description": "Закреплена ли подборка на главной странице сайта",
+            "description": "Indicates if the compilation is pinned to the homepage",
             "example": true
           },
           "title": {
             "type": "string",
-            "description": "Заголовок подборки",
-            "example": "Летние концерты"
+            "description": "Compilation title",
+            "example": "Summer Tech Meetups"
           }
         },
-        "description": "Подборка событий"
+        "description": "Event Compilation"
       },
       "EventFullDto": {
         "required": [
@@ -2201,38 +1511,38 @@
         "properties": {
           "annotation": {
             "type": "string",
-            "description": "Краткое описание",
-            "example": "Эксклюзивность нашего шоу гарантирует привлечение максимальной зрительской аудитории"
+            "description": "Short description of the event",
+            "example": "Exclusive tech conference featuring top industry speakers."
           },
           "category": {
             "$ref": "#/components/schemas/CategoryDto"
           },
           "confirmedRequests": {
             "type": "integer",
-            "description": "Количество одобренных заявок на участие в данном событии",
+            "description": "Number of approved participation requests",
             "format": "int64",
-            "example": 5
+            "example": 150
           },
           "createdOn": {
             "type": "string",
-            "description": "Дата и время создания события (в формате \"yyyy-MM-dd HH:mm:ss\")",
-            "example": "2022-09-06 11:00:23"
+            "description": "Event creation date and time (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-09-06 11:00:23"
           },
           "description": {
             "type": "string",
-            "description": "Полное описание события",
-            "example": "Что получится, если соединить кукурузу и полёт? Создатели \"Шоу летающей кукурузы\" испытали эту идею на практике и воплотили в жизнь инновационный проект, предлагающий свежий взгляд на развлечения..."
+            "description": "Full description of the event",
+            "example": "Join us for a 3-day deep dive into the latest advancements in Java, Spring Boot, and Cloud Native architectures..."
           },
           "eventDate": {
             "type": "string",
-            "description": "Дата и время на которые намечено событие (в формате \"yyyy-MM-dd HH:mm:ss\")",
-            "example": "2024-12-31 15:10:05"
+            "description": "Scheduled event date and time (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-12-31 15:00:00"
           },
           "id": {
             "type": "integer",
-            "description": "Идентификатор",
+            "description": "Event identifier",
             "format": "int64",
-            "example": 1
+            "example": 101
           },
           "initiator": {
             "$ref": "#/components/schemas/UserShortDto"
@@ -2242,30 +1552,30 @@
           },
           "paid": {
             "type": "boolean",
-            "description": "Нужно ли оплачивать участие",
+            "description": "Indicates if participation requires payment",
             "example": true
           },
           "participantLimit": {
             "type": "integer",
-            "description": "Ограничение на количество участников. Значение 0 - означает отсутствие ограничения",
+            "description": "Maximum number of participants. 0 means unlimited.",
             "format": "int32",
-            "example": 10,
+            "example": 500,
             "default": 0
           },
           "publishedOn": {
             "type": "string",
-            "description": "Дата и время публикации события (в формате \"yyyy-MM-dd HH:mm:ss\")",
-            "example": "2022-09-06 15:10:05"
+            "description": "Event publication date and time (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-09-07 10:00:00"
           },
           "requestModeration": {
             "type": "boolean",
-            "description": "Нужна ли пре-модерация заявок на участие",
+            "description": "Indicates if participation requests require manual approval",
             "example": true,
             "default": true
           },
           "state": {
             "type": "string",
-            "description": "Список состояний жизненного цикла события",
+            "description": "Event lifecycle state",
             "example": "PUBLISHED",
             "enum": [
               "PENDING",
@@ -2275,14 +1585,14 @@
           },
           "title": {
             "type": "string",
-            "description": "Заголовок",
-            "example": "Знаменитое шоу 'Летающая кукуруза'"
+            "description": "Event title",
+            "example": "Annual Java Core Conference"
           },
           "views": {
             "type": "integer",
-            "description": "Количество просмотрев события",
+            "description": "Number of event views",
             "format": "int64",
-            "example": 999
+            "example": 1500
           }
         }
       },
@@ -2291,7 +1601,7 @@
         "properties": {
           "requestIds": {
             "type": "array",
-            "description": "Идентификаторы запросов на участие в событии текущего пользователя",
+            "description": "List of participation request IDs to update",
             "example": [
               1,
               2,
@@ -2299,13 +1609,12 @@
             ],
             "items": {
               "type": "integer",
-              "description": "Идентификаторы запросов на участие в событии текущего пользователя",
               "format": "int64"
             }
           },
           "status": {
             "type": "string",
-            "description": "Новый статус запроса на участие в событии текущего пользователя",
+            "description": "Target status for the specified requests",
             "example": "CONFIRMED",
             "enum": [
               "CONFIRMED",
@@ -2313,7 +1622,7 @@
             ]
           }
         },
-        "description": "Изменение статуса запроса на участие в событии текущего пользователя"
+        "description": "Payload for updating participation request statuses"
       },
       "EventRequestStatusUpdateResult": {
         "type": "object",
@@ -2331,7 +1640,7 @@
             }
           }
         },
-        "description": "Результат подтверждения/отклонения заявок на участие в событии"
+        "description": "Result of bulk participation request status update"
       },
       "EventShortDto": {
         "required": [
@@ -2346,104 +1655,68 @@
         "properties": {
           "annotation": {
             "type": "string",
-            "description": "Краткое описание",
-            "example": "Эксклюзивность нашего шоу гарантирует привлечение максимальной зрительской аудитории"
+            "description": "Short description of the event",
+            "example": "Exclusive tech conference featuring top industry speakers."
           },
           "category": {
             "$ref": "#/components/schemas/CategoryDto"
           },
           "confirmedRequests": {
             "type": "integer",
-            "description": "Количество одобренных заявок на участие в данном событии",
+            "description": "Number of approved participation requests",
             "format": "int64",
-            "example": 5
+            "example": 150
           },
           "eventDate": {
             "type": "string",
-            "description": "Дата и время на которые намечено событие (в формате \"yyyy-MM-dd HH:mm:ss\")",
-            "example": "2024-12-31 15:10:05"
+            "description": "Scheduled event date and time (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-12-31 15:00:00"
           },
           "id": {
             "type": "integer",
-            "description": "Идентификатор",
+            "description": "Event identifier",
             "format": "int64",
-            "example": 1
+            "example": 101
           },
           "initiator": {
             "$ref": "#/components/schemas/UserShortDto"
           },
           "paid": {
             "type": "boolean",
-            "description": "Нужно ли оплачивать участие",
+            "description": "Indicates if participation requires payment",
             "example": true
           },
           "title": {
             "type": "string",
-            "description": "Заголовок",
-            "example": "Знаменитое шоу 'Летающая кукуруза'"
+            "description": "Event title",
+            "example": "Annual Java Core Conference"
           },
           "views": {
             "type": "integer",
-            "description": "Количество просмотрев события",
+            "description": "Number of event views",
             "format": "int64",
-            "example": 999
+            "example": 1500
           }
         },
-        "description": "Краткая информация о событии",
-        "example": [
-          {
-            "annotation": "Эксклюзивность нашего шоу гарантирует привлечение максимальной зрительской аудитории",
-            "category": {
-              "id": 1,
-              "name": "Концерты"
-            },
-            "confirmedRequests": 5,
-            "eventDate": "2024-03-10 14:30:00",
-            "id": 1,
-            "initiator": {
-              "id": 3,
-              "name": "Фёдоров Матвей"
-            },
-            "paid": true,
-            "title": "Знаменитое шоу 'Летающая кукуруза'",
-            "views": 999
-          },
-          {
-            "annotation": "За почти три десятилетия группа 'Java Core' закрепились на сцене как группа, объединяющая поколения.",
-            "category": {
-              "id": 1,
-              "name": "Концерты"
-            },
-            "confirmedRequests": 555,
-            "eventDate": "2025-09-13 21:00:00",
-            "id": 1,
-            "initiator": {
-              "id": 3,
-              "name": "Паша Петров"
-            },
-            "paid": true,
-            "title": "Концерт рок-группы 'Java Core'",
-            "views": 991
-          }
-        ]
+        "description": "Short Event Details"
       },
       "Location": {
         "type": "object",
         "properties": {
           "lat": {
             "type": "number",
-            "description": "Широта",
+            "description": "Latitude",
             "format": "float",
-            "example": 55.754167
+            "example": 40.7128
           },
           "lon": {
             "type": "number",
-            "description": "Долгота",
+            "description": "Longitude",
             "format": "float",
-            "example": 37.62
+            "example": -74.006
           }
         },
-        "description": "Широта и долгота места проведения события"
+        "description": "Geographical coordinates of the event"
       },
       "NewCategoryDto": {
         "required": [
@@ -2455,11 +1728,11 @@
             "maxLength": 50,
             "minLength": 1,
             "type": "string",
-            "description": "Название категории",
-            "example": "Концерты"
+            "description": "Category name",
+            "example": "Tech Conferences"
           }
         },
-        "description": "Данные для добавления новой категории"
+        "description": "Payload for creating a new category"
       },
       "NewCompilationDto": {
         "required": [
@@ -2470,7 +1743,7 @@
           "events": {
             "uniqueItems": true,
             "type": "array",
-            "description": "Список идентификаторов событий входящих в подборку",
+            "description": "List of event IDs to include in the compilation",
             "example": [
               1,
               2,
@@ -2478,13 +1751,12 @@
             ],
             "items": {
               "type": "integer",
-              "description": "Список идентификаторов событий входящих в подборку",
               "format": "int64"
             }
           },
           "pinned": {
             "type": "boolean",
-            "description": "Закреплена ли подборка на главной странице сайта",
+            "description": "Pin compilation to the homepage",
             "example": false,
             "default": false
           },
@@ -2492,11 +1764,11 @@
             "maxLength": 50,
             "minLength": 1,
             "type": "string",
-            "description": "Заголовок подборки",
-            "example": "Летние концерты"
+            "description": "Compilation title",
+            "example": "Summer Tech Meetups"
           }
         },
-        "description": "Подборка событий"
+        "description": "Payload for creating a new compilation"
       },
       "NewEventDto": {
         "required": [
@@ -2513,12 +1785,12 @@
             "maxLength": 2000,
             "minLength": 20,
             "type": "string",
-            "description": "Краткое описание события",
-            "example": "Сплав на байдарках похож на полет."
+            "description": "Short description of the event",
+            "example": "Join us for a weekend of intense coding and networking."
           },
           "category": {
             "type": "integer",
-            "description": "id категории к которой относится событие",
+            "description": "Category ID",
             "format": "int64",
             "example": 2
           },
@@ -2526,33 +1798,33 @@
             "maxLength": 7000,
             "minLength": 20,
             "type": "string",
-            "description": "Полное описание события",
-            "example": "Сплав на байдарках похож на полет. На спокойной воде — это парение. На бурной, порожистой — выполнение фигур высшего пилотажа. И то, и другое дарят чувство обновления, феерические эмоции, яркие впечатления."
+            "description": "Full description of the event",
+            "example": "This Hackathon brings together developers, designers, and product managers to build innovative solutions over 48 hours..."
           },
           "eventDate": {
             "type": "string",
-            "description": "Дата и время на которые намечено событие. Дата и время указываются в формате \"yyyy-MM-dd HH:mm:ss\"",
-            "example": "2024-12-31 15:10:05"
+            "description": "Scheduled event date and time (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-12-31 15:00:00"
           },
           "location": {
             "$ref": "#/components/schemas/Location"
           },
           "paid": {
             "type": "boolean",
-            "description": "Нужно ли оплачивать участие в событии",
+            "description": "Indicates if participation requires payment",
             "example": true,
             "default": false
           },
           "participantLimit": {
             "type": "integer",
-            "description": "Ограничение на количество участников. Значение 0 - означает отсутствие ограничения",
+            "description": "Maximum number of participants. 0 means unlimited.",
             "format": "int32",
-            "example": 10,
+            "example": 100,
             "default": 0
           },
           "requestModeration": {
             "type": "boolean",
-            "description": "Нужна ли пре-модерация заявок на участие. Если true, то все заявки будут ожидать подтверждения инициатором события. Если false - то будут подтверждаться автоматически.",
+            "description": "If true, participation requests must be manually approved by the initiator.",
             "example": false,
             "default": true
           },
@@ -2560,11 +1832,11 @@
             "maxLength": 120,
             "minLength": 3,
             "type": "string",
-            "description": "Заголовок события",
-            "example": "Сплав на байдарках"
+            "description": "Event title",
+            "example": "Annual Spring Boot Hackathon"
           }
         },
-        "description": "Новое событие"
+        "description": "Payload for creating a new event"
       },
       "NewUserRequest": {
         "required": [
@@ -2577,52 +1849,52 @@
             "maxLength": 254,
             "minLength": 6,
             "type": "string",
-            "description": "Почтовый адрес",
-            "example": "ivan.petrov@practicummail.ru"
+            "description": "User email address",
+            "example": "john.doe@example.com"
           },
           "name": {
             "maxLength": 250,
             "minLength": 2,
             "type": "string",
-            "description": "Имя",
-            "example": "Иван Петров"
+            "description": "User full name",
+            "example": "John Doe"
           }
         },
-        "description": "Данные нового пользователя"
+        "description": "Payload for registering a new user"
       },
       "ParticipationRequestDto": {
         "type": "object",
         "properties": {
           "created": {
             "type": "string",
-            "description": "Дата и время создания заявки",
-            "example": "2022-09-06T21:10:05.432"
+            "description": "Date and time the request was created",
+            "example": "2024-09-06T21:10:05.432"
           },
           "event": {
             "type": "integer",
-            "description": "Идентификатор события",
+            "description": "Target Event ID",
             "format": "int64",
-            "example": 1
+            "example": 101
           },
           "id": {
             "type": "integer",
-            "description": "Идентификатор заявки",
+            "description": "Participation Request ID",
             "format": "int64",
-            "example": 3
+            "example": 305
           },
           "requester": {
             "type": "integer",
-            "description": "Идентификатор пользователя, отправившего заявку",
+            "description": "User ID of the requester",
             "format": "int64",
-            "example": 2
+            "example": 42
           },
           "status": {
             "type": "string",
-            "description": "Статус заявки",
+            "description": "Request status",
             "example": "PENDING"
           }
         },
-        "description": "Заявка на участие в событии"
+        "description": "Event Participation Request Details"
       },
       "UpdateCompilationRequest": {
         "type": "object",
@@ -2630,27 +1902,26 @@
           "events": {
             "uniqueItems": true,
             "type": "array",
-            "description": "Список id событий подборки для полной замены текущего списка",
+            "description": "New list of event IDs to replace the current compilation content",
             "items": {
               "type": "integer",
-              "description": "Список id событий подборки для полной замены текущего списка",
               "format": "int64"
             }
           },
           "pinned": {
             "type": "boolean",
-            "description": "Закреплена ли подборка на главной странице сайта",
+            "description": "Pin compilation to the homepage",
             "example": true
           },
           "title": {
             "maxLength": 50,
             "minLength": 1,
             "type": "string",
-            "description": "Заголовок подборки",
-            "example": "Необычные фотозоны"
+            "description": "Compilation title",
+            "example": "Winter Holiday Events"
           }
         },
-        "description": "Изменение информации о подборке событий. Если поле в запросе не указано (равно null) - значит изменение этих данных не треубется."
+        "description": "Payload for updating a compilation. Fields omitted (or null) will remain unchanged."
       },
       "UpdateEventAdminRequest": {
         "type": "object",
@@ -2659,12 +1930,12 @@
             "maxLength": 2000,
             "minLength": 20,
             "type": "string",
-            "description": "Новая аннотация",
-            "example": "Сап прогулки по рекам и каналам – это возможность увидеть Практикбург с другого ракурса"
+            "description": "Updated short description",
+            "example": "Updated tech conference schedule."
           },
           "category": {
             "type": "integer",
-            "description": "Новая категория",
+            "description": "Updated Category ID",
             "format": "int64",
             "example": 3
           },
@@ -2672,36 +1943,36 @@
             "maxLength": 7000,
             "minLength": 20,
             "type": "string",
-            "description": "Новое описание",
-            "example": "От английского SUP - Stand Up Paddle — \"стоя на доске с веслом\", гавайская разновидность сёрфинга, в котором серфер, стоя на доске, катается на волнах и при этом гребет веслом, а не руками, как в классическом серфинге."
+            "description": "Updated full description",
+            "example": "We have added new keynote speakers to our roster..."
           },
           "eventDate": {
             "type": "string",
-            "description": "Новые дата и время на которые намечено событие. Дата и время указываются в формате \"yyyy-MM-dd HH:mm:ss\"",
-            "example": "2023-10-11 23:10:05"
+            "description": "Updated scheduled event date and time (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-11-11 20:00:00"
           },
           "location": {
             "$ref": "#/components/schemas/Location"
           },
           "paid": {
             "type": "boolean",
-            "description": "Новое значение флага о платности мероприятия",
+            "description": "Updated paid status",
             "example": true
           },
           "participantLimit": {
             "type": "integer",
-            "description": "Новый лимит пользователей",
+            "description": "Updated participant limit",
             "format": "int32",
-            "example": 7
+            "example": 500
           },
           "requestModeration": {
             "type": "boolean",
-            "description": "Нужна ли пре-модерация заявок на участие",
+            "description": "Updated request moderation flag",
             "example": false
           },
           "stateAction": {
             "type": "string",
-            "description": "Новое состояние события",
+            "description": "Admin action to change the event's lifecycle state",
             "enum": [
               "PUBLISH_EVENT",
               "REJECT_EVENT"
@@ -2711,11 +1982,11 @@
             "maxLength": 120,
             "minLength": 3,
             "type": "string",
-            "description": "Новый заголовок",
-            "example": "Сап прогулки по рекам и каналам"
+            "description": "Updated title",
+            "example": "Global Tech Summit 2024"
           }
         },
-        "description": "Данные для изменения информации о событии. Если поле в запросе не указано (равно null) - значит изменение этих данных не треубется."
+        "description": "Payload for admin event updates. Omitted fields will remain unchanged."
       },
       "UpdateEventUserRequest": {
         "type": "object",
@@ -2724,12 +1995,12 @@
             "maxLength": 2000,
             "minLength": 20,
             "type": "string",
-            "description": "Новая аннотация",
-            "example": "Сап прогулки по рекам и каналам – это возможность увидеть Практикбург с другого ракурса"
+            "description": "Updated short description",
+            "example": "Updated tech conference schedule."
           },
           "category": {
             "type": "integer",
-            "description": "Новая категория",
+            "description": "Updated Category ID",
             "format": "int64",
             "example": 3
           },
@@ -2737,36 +2008,36 @@
             "maxLength": 7000,
             "minLength": 20,
             "type": "string",
-            "description": "Новое описание",
-            "example": "От английского SUP - Stand Up Paddle — \"стоя на доске с веслом\", гавайская разновидность сёрфинга, в котором серфер, стоя на доске, катается на волнах и при этом гребет веслом, а не руками, как в классическом серфинге."
+            "description": "Updated full description",
+            "example": "We have added new keynote speakers to our roster..."
           },
           "eventDate": {
             "type": "string",
-            "description": "Новые дата и время на которые намечено событие. Дата и время указываются в формате \"yyyy-MM-dd HH:mm:ss\"",
-            "example": "2023-10-11 23:10:05"
+            "description": "Updated scheduled event date and time (format: 'yyyy-MM-dd HH:mm:ss')",
+            "example": "2024-11-11 20:00:00"
           },
           "location": {
             "$ref": "#/components/schemas/Location"
           },
           "paid": {
             "type": "boolean",
-            "description": "Новое значение флага о платности мероприятия",
+            "description": "Updated paid status",
             "example": true
           },
           "participantLimit": {
             "type": "integer",
-            "description": "Новый лимит пользователей",
+            "description": "Updated participant limit",
             "format": "int32",
-            "example": 7
+            "example": 500
           },
           "requestModeration": {
             "type": "boolean",
-            "description": "Нужна ли пре-модерация заявок на участие",
+            "description": "Updated request moderation flag",
             "example": false
           },
           "stateAction": {
             "type": "string",
-            "description": "Изменение сотояния события",
+            "description": "User action to change the event's lifecycle state",
             "example": "CANCEL_REVIEW",
             "enum": [
               "SEND_TO_REVIEW",
@@ -2777,11 +2048,11 @@
             "maxLength": 120,
             "minLength": 3,
             "type": "string",
-            "description": "Новый заголовок",
-            "example": "Сап прогулки по рекам и каналам"
+            "description": "Updated title",
+            "example": "Global Tech Summit 2024"
           }
         },
-        "description": "Данные для изменения информации о событии. Если поле в запросе не указано (равно null) - значит изменение этих данных не треубется."
+        "description": "Payload for user event updates. Omitted fields will remain unchanged."
       },
       "UserDto": {
         "required": [
@@ -2792,23 +2063,23 @@
         "properties": {
           "email": {
             "type": "string",
-            "description": "Почтовый адрес",
-            "example": "petrov.i@practicummail.ru"
+            "description": "User email address",
+            "example": "john.doe@example.com"
           },
           "id": {
             "type": "integer",
-            "description": "Идентификатор",
+            "description": "User identifier",
             "format": "int64",
             "readOnly": true,
-            "example": 1
+            "example": 42
           },
           "name": {
             "type": "string",
-            "description": "Имя",
-            "example": "Петров Иван"
+            "description": "User full name",
+            "example": "John Doe"
           }
         },
-        "description": "Пользователь"
+        "description": "User Details"
       },
       "UserShortDto": {
         "required": [
@@ -2819,17 +2090,17 @@
         "properties": {
           "id": {
             "type": "integer",
-            "description": "Идентификатор",
+            "description": "User identifier",
             "format": "int64",
-            "example": 3
+            "example": 42
           },
           "name": {
             "type": "string",
-            "description": "Имя",
-            "example": "Фёдоров Матвей"
+            "description": "User full name",
+            "example": "John Doe"
           }
         },
-        "description": "Пользователь (краткая информация)"
+        "description": "Short User Details"
       }
     }
   }
