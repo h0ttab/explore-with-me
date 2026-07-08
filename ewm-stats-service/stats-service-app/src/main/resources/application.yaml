@@ -1,0 +1,23 @@
+server:
+  port: 9090
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/stats_db
+    username: ${STATS_DB_USER}
+    password: ${STATS_DB_PASSWORD}
+
+  main:
+    allow-bean-definition-overriding: true
