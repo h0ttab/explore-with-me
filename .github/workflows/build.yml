@@ -1,4 +1,4 @@
-name: Filmorate CI
+name: Explore With Me CI
 
 on:
   push:
