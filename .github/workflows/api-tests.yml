@@ -1,8 +1,21 @@
-name: Explore With Me API Tests
+name: Filmorate CI
 
 on:
+  push:
+    branches: [ "main", "master" ]
   pull_request:
+    branches: [ "main", "master" ]
 
 jobs:
-  build:
-    uses: yandex-praktikum/java-explore-with-me-plus/.github/workflows/api-tests.yml@ci
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'corretto'
+          cache: maven
+      - name: Build and Test with Maven
+        run: mvn -B verify

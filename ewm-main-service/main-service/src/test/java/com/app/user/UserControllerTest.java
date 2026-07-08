@@ -41,14 +41,14 @@ class UserControllerTest {
     @Test
     void createUser_Success() throws Exception {
         NewUserRequest request = new NewUserRequest();
-        request.setEmail("ivan.petrov@practicummail.ru");
+        request.setEmail("ivan.petrov@example.com");
         request.setName("Иван Петров");
 
         mockMvc.perform(post("/admin/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(asJsonString(request)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.email").value("ivan.petrov@practicummail.ru"))
+                .andExpect(jsonPath("$.email").value("ivan.petrov@example.com"))
                 .andExpect(jsonPath("$.name").value("Иван Петров"))
                 .andExpect(jsonPath("$.id").isNumber());
     }
@@ -113,14 +113,14 @@ class UserControllerTest {
     void deleteUser_Success() throws Exception {
         // Сначала создаём пользователя
         NewUserRequest createRequest = new NewUserRequest();
-        createRequest.setEmail("delete.user@practicummail.ru");
+        createRequest.setEmail("delete.user@example.com");
         createRequest.setName("Delete User");
 
         ResultActions createResult = mockMvc.perform(post("/admin/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(asJsonString(createRequest)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.email").value("delete.user@practicummail.ru"))
+                .andExpect(jsonPath("$.email").value("delete.user@example.com"))
                 .andExpect(jsonPath("$.name").value("Delete User"))
                 .andExpect(jsonPath("$.id").isNumber());
 
