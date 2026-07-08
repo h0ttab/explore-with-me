@@ -46,5 +46,6 @@ The entire infrastructure (2 Spring Boot apps + 2 PostgreSQL databases) is fully
 ## 📖 API Documentation & Testing
 The project includes a comprehensive Postman collection containing predefined requests for all endpoints (Admin, Private, and Public APIs), as well as OpenAPI documentation.
 
-1. Import the `postman_collection.json` (located in the `postman/` directory of this repository) into your Postman workspace.
-2. The API specifications and schemas are strictly aligned with the Postman environments provided.
+Import the `postman_collection.json` (located in the `postman/` directory of this repository) into your Postman workspace.
+
+The API specifications and schemas are strictly aligned with the Postman environments provided and can be found in `ewm-main-service-spec.json` and `ewm-stats-service-spec.json` files.
