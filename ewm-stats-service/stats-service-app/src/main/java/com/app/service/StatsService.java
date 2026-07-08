@@ -1,17 +1,17 @@
 package com.app.service;
 
 
-import jakarta.transaction.Transactional;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import com.app.StatsRepository;
 import com.app.dto.EndpointHit;
 import com.app.dto.ViewStats;
 import com.app.entity.EndpointHitEntity;
-
-import java.time.LocalDateTime;
-import java.util.List;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service

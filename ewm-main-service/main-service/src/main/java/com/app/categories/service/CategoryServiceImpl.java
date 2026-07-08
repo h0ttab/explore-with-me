@@ -1,18 +1,15 @@
 package com.app.categories.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import com.app.categories.*;
+import com.app.error.exception.ConflictException;
+import com.app.error.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.app.categories.Category;
-import com.app.categories.CategoryMapper;
-import com.app.categories.CategoryRepository;
-import com.app.categories.CategoryDto;
-import com.app.error.exception.ConflictException;
-import com.app.error.exception.NotFoundException;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

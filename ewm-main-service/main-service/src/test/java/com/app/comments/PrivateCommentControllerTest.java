@@ -1,18 +1,19 @@
 package com.app.comments;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+
+import com.app.comments.controller.PrivateCommentController;
+import com.app.comments.service.CommentService;
 import com.app.error.exception.NotFoundException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import com.app.comments.controller.PrivateCommentController;
-import com.app.comments.service.CommentService;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -21,15 +22,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(PrivateCommentController.class)
 class PrivateCommentControllerTest {
-
-    @Autowired
-    private MockMvc mockMvc;
-
-    @MockBean
-    private CommentService commentService;
-
-    @Autowired
-    private ObjectMapper objectMapper;
 
     private final CommentDto commentDto = CommentDto.builder()
             .id(1L)
@@ -41,6 +33,12 @@ class PrivateCommentControllerTest {
             .createdOn(LocalDateTime.now().minusHours(1))
             .updatedOn(null)
             .build();
+    @Autowired
+    private MockMvc mockMvc;
+    @MockBean
+    private CommentService commentService;
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @Test
     void addComment_shouldReturnCreatedComment() throws Exception {

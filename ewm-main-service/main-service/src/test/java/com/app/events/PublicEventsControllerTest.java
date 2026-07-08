@@ -1,27 +1,27 @@
 package com.app.events;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
+
+import com.app.StatsClient;
+import com.app.dto.EndpointHit;
+import com.app.events.controller.PublicEventsController;
+import com.app.events.dto.EventFullDto;
+import com.app.events.dto.EventShortDto;
+import com.app.events.service.EventsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
-import com.app.StatsClient;
-import com.app.dto.EndpointHit;
-import com.app.events.dto.EventFullDto;
-import com.app.events.dto.EventShortDto;
 
-import com.app.events.controller.PublicEventsController;
-import com.app.events.service.EventsService;
-
-import java.time.LocalDateTime;
-import java.util.List;
-
+import static com.app.common.Constance.FORMATTER;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static com.app.common.Constance.FORMATTER;
 
 @WebMvcTest(PublicEventsController.class)
 public class PublicEventsControllerTest {

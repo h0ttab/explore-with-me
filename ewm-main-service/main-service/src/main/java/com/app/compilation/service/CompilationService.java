@@ -1,11 +1,9 @@
 package com.app.compilation.service;
 
 
-import com.app.compilation.CompilationDto;
-import com.app.compilation.NewCompilationDto;
-import com.app.compilation.UpdateCompilationRequest;
-
 import java.util.List;
+
+import com.app.compilation.*;
 
 public interface CompilationService {
     CompilationDto createCompilation(NewCompilationDto dto);

@@ -1,20 +1,20 @@
 package com.app.events.controller;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.validation.constraints.*;
-import lombok.RequiredArgsConstructor;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import com.app.StatsClient;
 import com.app.dto.EndpointHit;
 import com.app.events.EventsSortType;
 import com.app.events.dto.EventFullDto;
 import com.app.events.dto.EventShortDto;
 import com.app.events.service.EventsService;
-
-import java.time.LocalDateTime;
-import java.util.List;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.constraints.*;
+import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/events")

@@ -1,12 +1,12 @@
 package com.app.events;
 
-import jakarta.persistence.*;
-import lombok.*;
+import java.time.LocalDateTime;
+
 import com.app.categories.Category;
 import com.app.comments.Comment;
 import com.app.user.User;
-
-import java.time.LocalDateTime;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "events")

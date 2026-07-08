@@ -1,7 +1,13 @@
 package com.app;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.app.dto.EndpointHit;
+import com.app.dto.ViewStats;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -10,11 +16,6 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.test.web.client.RequestMatcher;
 import org.springframework.web.client.RestTemplate;
-import com.app.dto.EndpointHit;
-import com.app.dto.ViewStats;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.equalTo;
@@ -26,16 +27,10 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 @TestPropertySource(properties = "stats.server.url=http://localhost:8080")
 class StatsClientImplTest {
 
-    @Configuration
-    static class TestConfig {
-
-    }
-
+    private static final String BASE_URL = "http://localhost:8080";
     private StatsClient statsClient;
 
     private MockRestServiceServer server;
-
-    private static final String BASE_URL = "http://localhost:8080";
 
     @BeforeEach
     void setUp() {
@@ -155,5 +150,10 @@ class StatsClientImplTest {
                 throw new AssertionError("Expected URL to start with \"" + path + "\" but was \"" + actual + "\"");
             }
         };
+    }
+
+    @Configuration
+    static class TestConfig {
+
     }
 }

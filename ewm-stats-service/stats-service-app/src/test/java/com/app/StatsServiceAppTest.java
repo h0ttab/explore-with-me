@@ -1,16 +1,17 @@
 package com.app;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.context.annotation.Import;
+
 import com.app.dto.EndpointHit;
 import com.app.dto.ViewStats;
 import com.app.entity.EndpointHitEntity;
 import com.app.service.StatsService;
-
-import java.time.LocalDateTime;
-import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.context.annotation.Import;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -19,13 +20,11 @@ import static org.hamcrest.Matchers.*;
 @Import(StatsService.class)
 public class StatsServiceAppTest {
 
+    private static final LocalDateTime BASE_TIME = LocalDateTime.of(2026, 4, 23, 10, 0, 0);
     @Autowired
     private StatsRepository statsRepository;
-
     @Autowired
     private StatsService statsService;
-
-    private static final LocalDateTime BASE_TIME = LocalDateTime.of(2026, 4, 23, 10, 0, 0);
 
     @Test
     void shouldSaveHit() {

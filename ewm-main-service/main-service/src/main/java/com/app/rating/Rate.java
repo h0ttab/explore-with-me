@@ -1,9 +1,9 @@
 package com.app.rating;
 
-import jakarta.persistence.*;
-import lombok.*;
 import com.app.events.Event;
 import com.app.user.User;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "ratings")

@@ -1,8 +1,8 @@
 package com.app.request;
 
+import com.app.events.EventState;
 import lombok.Builder;
 import lombok.Data;
-import com.app.events.EventState;
 
 @Builder
 @Data

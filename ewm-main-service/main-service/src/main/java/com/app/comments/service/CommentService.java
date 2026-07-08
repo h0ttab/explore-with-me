@@ -1,11 +1,8 @@
 package com.app.comments.service;
 
-import com.app.comments.CommentDto;
-import com.app.comments.NewCommentDto;
-import com.app.comments.UpdateCommentByAuthorRequest;
-import com.app.comments.UpdateCommentByModeratorRequest;
-
 import java.util.List;
+
+import com.app.comments.*;
 
 public interface CommentService {
     CommentDto addComment(Long userId, Long eventId, NewCommentDto dto);

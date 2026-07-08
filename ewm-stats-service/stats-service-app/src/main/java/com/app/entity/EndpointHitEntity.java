@@ -1,9 +1,9 @@
 package com.app.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "endpoint_hits", schema = "public")

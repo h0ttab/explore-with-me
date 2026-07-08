@@ -1,15 +1,13 @@
 package com.app.requests;
 
+import java.util.List;
+
+import com.app.request.*;
+import com.app.requests.service.RequestsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.app.request.EventRequestStatusUpdateRequest;
-import com.app.request.EventRequestStatusUpdateResult;
-import com.app.request.ParticipationRequestDto;
-import com.app.requests.service.RequestsService;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/users/{userId}/events/{eventId}/requests")

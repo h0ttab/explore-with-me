@@ -1,27 +1,21 @@
 package com.app.compilation.service;
 
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import com.app.StatsClient;
 import com.app.compilation.*;
+import com.app.dto.ViewStats;
+import com.app.error.exception.NotFoundException;
+import com.app.events.*;
+import com.app.rating.RateRepository;
+import com.app.requests.RequestRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.app.StatsClient;
-import com.app.compilation.*;
-import com.app.dto.ViewStats;
-import com.app.error.exception.NotFoundException;
-import com.app.events.Event;
-import com.app.events.EventState;
-import com.app.events.EventsRepository;
-import com.app.rating.RateRepository;
-import com.app.requests.RequestRepository;
-
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -74,7 +68,7 @@ public class CompilationServiceImpl implements CompilationService {
     /**
      * Обновляет данные подборки.
      *
-     * @param compId идентификатор подборки
+     * @param compId  идентификатор подборки
      * @param request запрос с данными для обновления
      * @return обновленная подборка с заполненной статистикой
      * @throws NotFoundException если подборка с указанным идентификатором не найдена
@@ -111,8 +105,8 @@ public class CompilationServiceImpl implements CompilationService {
      * Получает список подборок с пагинацией и опциональной фильтрацией по признаку закрепления.
      *
      * @param pinned фильтр по признаку закрепления (null - без фильтрации)
-     * @param from индекс первого элемента для пагинации
-     * @param size количество элементов на странице
+     * @param from   индекс первого элемента для пагинации
+     * @param size   количество элементов на странице
      * @return список подборок с заполненной статистикой
      */
     @Override

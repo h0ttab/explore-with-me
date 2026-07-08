@@ -1,25 +1,22 @@
 package com.app.subscriptions;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.app.error.exception.ConflictException;
+import com.app.error.exception.NotFoundException;
+import com.app.events.*;
+import com.app.events.dto.EventShortDto;
+import com.app.requests.RequestRepository;
+import com.app.user.User;
+import com.app.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.app.error.exception.ConflictException;
-import com.app.error.exception.NotFoundException;
-import com.app.events.Event;
-import com.app.events.EventState;
-import com.app.events.EventsMapper;
-import com.app.events.EventsRepository;
-import com.app.events.dto.EventShortDto;
-import com.app.requests.RequestRepository;
-import com.app.user.User;
-import com.app.user.UserRepository;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

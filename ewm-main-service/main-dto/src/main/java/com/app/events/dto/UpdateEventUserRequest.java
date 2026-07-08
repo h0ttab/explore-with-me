@@ -1,16 +1,13 @@
 package com.app.events.dto;
 
+import java.time.LocalDateTime;
+
+import com.app.events.Location;
+import com.app.events.StateAction;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import com.app.events.Location;
-import com.app.events.StateAction;
-
-import java.time.LocalDateTime;
+import lombok.*;
 
 @Builder
 @Data

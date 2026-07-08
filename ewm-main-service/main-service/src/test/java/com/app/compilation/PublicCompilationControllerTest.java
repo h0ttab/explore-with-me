@@ -1,17 +1,17 @@
 package com.app.compilation;
 
+import java.util.Collections;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
+
+import com.app.compilation.controller.PublicCompilationController;
+import com.app.compilation.service.CompilationService;
+import com.app.error.exception.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
-import com.app.compilation.controller.PublicCompilationController;
-import com.app.compilation.service.CompilationService;
-
-import com.app.error.exception.NotFoundException;
-
-import java.util.Collections;
-import java.util.List;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;

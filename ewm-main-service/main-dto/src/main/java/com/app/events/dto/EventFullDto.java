@@ -1,13 +1,10 @@
 package com.app.events.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import com.app.categories.CategoryDto;
 import com.app.events.Location;
 import com.app.events.dto.moderation.ModerationCommentShortDto;
 import com.app.user.UserShortDto;
+import lombok.*;
 
 @NoArgsConstructor
 @AllArgsConstructor

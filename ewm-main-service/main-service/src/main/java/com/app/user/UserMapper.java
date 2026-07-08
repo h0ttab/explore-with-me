@@ -12,7 +12,7 @@ public class UserMapper {
 
     public UserDto toDto(User user) {
         return user == null ? null
-                : new UserDto(user.getId(),  user.getName(), user.getEmail());
+                : new UserDto(user.getId(), user.getName(), user.getEmail());
     }
 
     public UserShortDto toShortDto(User user) {

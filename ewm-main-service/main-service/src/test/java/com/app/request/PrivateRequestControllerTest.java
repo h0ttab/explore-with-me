@@ -1,27 +1,28 @@
 package com.app.request;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
+
+import com.app.error.exception.ForbiddenActionException;
+import com.app.error.exception.NotFoundException;
+import com.app.events.EventState;
+import com.app.requests.service.RequestsService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import com.app.error.exception.ForbiddenActionException;
-import com.app.error.exception.NotFoundException;
-import com.app.events.EventState;
-import com.app.requests.service.RequestsService;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
+import static com.app.common.Constance.FORMATTER;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static com.app.common.Constance.FORMATTER;
 
 @SpringBootTest
 @AutoConfigureMockMvc

@@ -1,18 +1,16 @@
 package com.app.rating.service;
 
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.app.error.exception.ConflictException;
 import com.app.error.exception.NotFoundException;
-import com.app.events.Event;
-import com.app.events.EventState;
-import com.app.events.EventsRepository;
+import com.app.events.*;
 import com.app.rating.Rate;
 import com.app.rating.RateRepository;
 import com.app.user.User;
 import com.app.user.UserRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor

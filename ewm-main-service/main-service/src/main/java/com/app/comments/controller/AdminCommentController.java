@@ -1,15 +1,15 @@
 package com.app.comments.controller;
 
+import java.util.List;
+
+import com.app.comments.CommentDto;
+import com.app.comments.UpdateCommentByModeratorRequest;
+import com.app.comments.service.CommentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.app.comments.CommentDto;
-import com.app.comments.UpdateCommentByModeratorRequest;
-import com.app.comments.service.CommentService;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/admin/comments")

@@ -1,17 +1,17 @@
 package com.app.category;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
+import com.app.categories.CategoryController;
+import com.app.categories.CategoryDto;
+import com.app.categories.service.CategoryService;
 import com.app.error.exception.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
-import com.app.categories.CategoryController;
-import com.app.categories.service.CategoryService;
-import com.app.categories.CategoryDto;
-
-import java.util.List;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;

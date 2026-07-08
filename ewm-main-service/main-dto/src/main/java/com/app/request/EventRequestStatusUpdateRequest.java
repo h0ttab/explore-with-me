@@ -1,9 +1,9 @@
 package com.app.request;
 
-import lombok.Data;
-import com.app.events.EventState;
-
 import java.util.List;
+
+import com.app.events.EventState;
+import lombok.Data;
 
 @Data
 public class EventRequestStatusUpdateRequest {

@@ -1,8 +1,8 @@
 package com.app.events.dto;
 
-import com.app.events.Location;
-
 import java.time.LocalDateTime;
+
+import com.app.events.Location;
 
 public interface UpdateEventRequest {
     String getAnnotation();

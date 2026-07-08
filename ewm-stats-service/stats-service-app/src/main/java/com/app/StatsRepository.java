@@ -1,13 +1,13 @@
 package com.app;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+import com.app.dto.ViewStats;
+import com.app.entity.EndpointHitEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
-import com.app.dto.ViewStats;
-import com.app.entity.EndpointHitEntity;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Repository
 public interface StatsRepository extends JpaRepository<EndpointHitEntity, Long> {

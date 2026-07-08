@@ -1,10 +1,8 @@
 package com.app.requests.service;
 
-import com.app.request.EventRequestStatusUpdateRequest;
-import com.app.request.EventRequestStatusUpdateResult;
-import com.app.request.ParticipationRequestDto;
-
 import java.util.List;
+
+import com.app.request.*;
 
 public interface RequestsService {
     EventRequestStatusUpdateResult updateRequestStatuses(

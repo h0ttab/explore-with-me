@@ -1,14 +1,12 @@
 package com.app.events;
 
+import java.time.LocalDateTime;
+
 import com.app.categories.Category;
-import com.app.events.dto.EventFullDto;
-import com.app.events.dto.EventShortDto;
-import com.app.events.dto.NewEventDto;
+import com.app.events.dto.*;
 import com.app.events.moderation.ModerationComment;
 import com.app.user.User;
 import com.app.user.UserMapper;
-
-import java.time.LocalDateTime;
 
 import static com.app.categories.CategoryMapper.toCategoryDto;
 import static com.app.common.Constance.FORMATTER;

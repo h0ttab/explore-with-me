@@ -1,10 +1,10 @@
 package com.app;
 
-import com.app.dto.EndpointHit;
-import com.app.dto.ViewStats;
-
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.app.dto.EndpointHit;
+import com.app.dto.ViewStats;
 
 public interface StatsClient {
     void hit(EndpointHit hit);

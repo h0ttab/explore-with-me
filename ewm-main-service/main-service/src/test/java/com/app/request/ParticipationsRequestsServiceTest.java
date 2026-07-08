@@ -1,26 +1,22 @@
 package com.app.request;
 
+import java.time.LocalDateTime;
+import java.util.*;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+
 import com.app.error.exception.ConflictException;
 import com.app.error.exception.NotFoundException;
-import com.app.events.Event;
-import com.app.events.EventState;
-import com.app.events.EventsRepository;
+import com.app.events.*;
 import com.app.requests.ParticipationRequest;
 import com.app.requests.RequestRepository;
 import com.app.requests.participation.ParticipationsRequestsService;
 import com.app.user.User;
 import com.app.user.UserRepository;
-
-import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

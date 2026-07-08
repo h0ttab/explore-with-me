@@ -1,26 +1,18 @@
 package com.app.requests.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.app.error.exception.*;
+import com.app.events.*;
+import com.app.request.*;
+import com.app.requests.*;
+import com.app.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.app.error.exception.ConflictException;
-import com.app.error.exception.ForbiddenActionException;
-import com.app.error.exception.NotFoundException;
-import com.app.events.Event;
-import com.app.events.EventState;
-import com.app.events.EventsRepository;
-import com.app.request.EventRequestStatusUpdateRequest;
-import com.app.request.EventRequestStatusUpdateResult;
-import com.app.request.ParticipationRequestDto;
-import com.app.requests.ParticipationRequest;
-import com.app.requests.RequestRepository;
-import com.app.requests.RequestsMapper;
-import com.app.user.UserRepository;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

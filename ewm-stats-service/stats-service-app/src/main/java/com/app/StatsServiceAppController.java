@@ -1,16 +1,16 @@
 package com.app;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+import com.app.dto.EndpointHit;
+import com.app.dto.ViewStats;
+import com.app.service.StatsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.app.dto.EndpointHit;
-import com.app.dto.ViewStats;
-import com.app.service.StatsService;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor

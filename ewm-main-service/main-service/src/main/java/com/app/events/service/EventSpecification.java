@@ -1,12 +1,12 @@
 package com.app.events.service;
 
-import jakarta.persistence.criteria.Predicate;
-import org.springframework.data.jpa.domain.Specification;
-import com.app.events.EventState;
-import com.app.events.Event;
-
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.app.events.Event;
+import com.app.events.EventState;
+import jakarta.persistence.criteria.Predicate;
+import org.springframework.data.jpa.domain.Specification;
 
 public class EventSpecification {
     public static Specification<Event> hasStatePublished() {

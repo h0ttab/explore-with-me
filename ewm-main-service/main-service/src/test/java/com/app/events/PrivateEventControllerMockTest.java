@@ -1,56 +1,47 @@
 package com.app.events;
 
-import org.hamcrest.Matchers;
+import java.time.LocalDateTime;
+
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.test.web.servlet.MockMvc;
-import com.app.categories.Category;
-import com.app.categories.CategoryDto;
-import com.app.categories.CategoryRepository;
+
+import com.app.categories.*;
 import com.app.error.exception.ForbiddenActionException;
 import com.app.error.exception.NotFoundException;
 import com.app.events.dto.EventFullDto;
 import com.app.events.service.EventsService;
 import com.app.requests.RequestRepository;
-import com.app.user.User;
-import com.app.user.UserRepository;
-import com.app.user.UserShortDto;
+import com.app.user.*;
+import org.hamcrest.Matchers;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDateTime;
-
+import static com.app.common.Constance.FORMATTER;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static com.app.common.Constance.FORMATTER;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 class PrivateEventControllerMockTest {
 
-    @Autowired
-    private MockMvc mockMvc;
-
-    @MockBean
-    private EventsService eventsService;
-
-    @MockBean
-    private UserRepository userRepository;
-
-    @MockBean
-    private EventsRepository eventRepository;
-
-    @MockBean
-    private CategoryRepository categoryRepository;
-
-    @MockBean
-    private RequestRepository requestRepository;
-
     private static final Long TEST_USER_ID = 1L;
     private static final Long TEST_EVENT_ID = 2L;
+    @Autowired
+    private MockMvc mockMvc;
+    @MockBean
+    private EventsService eventsService;
+    @MockBean
+    private UserRepository userRepository;
+    @MockBean
+    private EventsRepository eventRepository;
+    @MockBean
+    private CategoryRepository categoryRepository;
+    @MockBean
+    private RequestRepository requestRepository;
 
     @Test
     void shouldGetUserEventByIdSuccessfully() throws Exception {

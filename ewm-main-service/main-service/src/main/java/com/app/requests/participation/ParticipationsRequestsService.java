@@ -1,24 +1,20 @@
 package com.app.requests.participation;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import com.app.error.exception.ConflictException;
+import com.app.error.exception.NotFoundException;
+import com.app.events.*;
+import com.app.request.ParticipationRequestDto;
+import com.app.requests.*;
+import com.app.user.User;
+import com.app.user.UserRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.app.error.exception.ConflictException;
-import com.app.error.exception.NotFoundException;
-import com.app.events.Event;
-import com.app.events.EventState;
-import com.app.events.EventsRepository;
-import com.app.request.ParticipationRequestDto;
-import com.app.requests.ParticipationRequest;
-import com.app.requests.RequestRepository;
-import com.app.requests.RequestsMapper;
-import com.app.user.User;
-import com.app.user.UserRepository;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import static com.app.common.Constance.FORMATTER;
 import static com.app.requests.RequestsMapper.toDto;

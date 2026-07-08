@@ -1,13 +1,12 @@
 package com.app.events.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import com.app.error.exception.ForbiddenActionException;
 import com.app.error.exception.NotFoundException;
 import com.app.events.EventsSortType;
 import com.app.events.dto.*;
-import com.app.events.dto.*;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 public interface EventsService {
 

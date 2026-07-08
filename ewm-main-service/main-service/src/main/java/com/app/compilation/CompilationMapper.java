@@ -1,12 +1,12 @@
 package com.app.compilation;
 
-import com.app.events.Event;
-import com.app.events.EventsMapper;
-import com.app.events.dto.EventShortDto;
-
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import com.app.events.Event;
+import com.app.events.EventsMapper;
+import com.app.events.dto.EventShortDto;
 
 public class CompilationMapper {
 

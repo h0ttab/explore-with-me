@@ -1,12 +1,10 @@
 package com.app.handler;
 
+import java.time.LocalDateTime;
+
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.time.LocalDateTime;
+import org.springframework.web.bind.annotation.*;
 
 @SpringBootApplication(scanBasePackages = "com.app")
 @RestControllerAdvice

@@ -1,9 +1,10 @@
 package com.app.events.moderation;
 
+import java.time.LocalDateTime;
+
+import com.app.events.Event;
 import jakarta.persistence.*;
 import lombok.*;
-import com.app.events.Event;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "moderation_comments")

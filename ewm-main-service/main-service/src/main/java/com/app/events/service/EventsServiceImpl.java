@@ -1,12 +1,25 @@
 package com.app.events.service;
 
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import com.app.StatsClient;
+import com.app.categories.Category;
+import com.app.categories.CategoryRepository;
+import com.app.dto.ViewStats;
+import com.app.error.exception.*;
 import com.app.events.*;
 import com.app.events.dto.*;
+import com.app.events.moderation.ModerationComment;
+import com.app.events.moderation.ModerationCommentRepository;
+import com.app.rating.RateRepository;
+import com.app.requests.RequestRepository;
+import com.app.user.User;
+import com.app.user.UserRepository;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.*;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -14,27 +27,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-import com.app.StatsClient;
-import com.app.categories.Category;
-import com.app.categories.CategoryRepository;
-import com.app.dto.ViewStats;
-import com.app.error.exception.ForbiddenActionException;
-import com.app.events.*;
-import com.app.events.dto.*;
-import com.app.error.exception.ConflictException;
-import com.app.error.exception.EventCreationRuleException;
-import com.app.error.exception.NotFoundException;
-import com.app.events.moderation.ModerationComment;
-import com.app.events.moderation.ModerationCommentRepository;
-import com.app.rating.RateRepository;
-import com.app.requests.RequestRepository;
-import com.app.user.User;
-import com.app.user.UserRepository;
-
-import java.time.LocalDateTime;
-import java.util.*;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import static com.app.events.EventsMapper.*;
 
@@ -52,20 +44,6 @@ public class EventsServiceImpl implements EventsService {
     private final EntityManager entityManager;
     private final RateRepository rateRepository; // <--- ДОБАВЛЕНО
     private final ModerationCommentRepository moderationCommentRepository;
-
-    @Override
-    public EventFullDto saveEvent(NewEventDto newEventDto, Long userId) {
-        validateEventDate(newEventDto.getEventDate());
-        User user = findUserById(userId);
-        Category category = findCategoryById(newEventDto.getCategory());
-
-        Event event = toEvent(newEventDto, user, category);
-        Event savedEvent = eventRepository.save(event);
-        savedEvent.setInitiator(user);
-        savedEvent.setCategory(category);
-
-        return toEventFullDto(savedEvent, 0L);
-    }
 
     @Override
     public List<EventShortDto> getPublishedEvents(
@@ -224,6 +202,20 @@ public class EventsServiceImpl implements EventsService {
     }
 
     @Override
+    public EventFullDto saveEvent(NewEventDto newEventDto, Long userId) {
+        validateEventDate(newEventDto.getEventDate());
+        User user = findUserById(userId);
+        Category category = findCategoryById(newEventDto.getCategory());
+
+        Event event = toEvent(newEventDto, user, category);
+        Event savedEvent = eventRepository.save(event);
+        savedEvent.setInitiator(user);
+        savedEvent.setCategory(category);
+
+        return toEventFullDto(savedEvent, 0L);
+    }
+
+    @Override
     @Transactional
     public EventFullDto updateInactiveEvent(Long userId, Long eventId, UpdateEventUserRequest updateEventUserRequest) {
         log.info("Начало обновления события с ID: {} для пользователя с ID: {}", eventId, userId);
@@ -311,6 +303,41 @@ public class EventsServiceImpl implements EventsService {
     }
 
     @Override
+    public List<EventFullDto> getUserModerationHistory(Long userId, int page, int limit) {
+
+        Pageable pageable = PageRequest.of(page, limit);
+
+        List<Event> eventList = eventRepository.findUserModerationHistory(userId, pageable);
+        List<EventFullDto> fullEventDtos = new ArrayList<>();
+
+        if (!eventList.isEmpty()) {
+            List<Long> eventIds = eventList.stream()
+                    .map(Event::getId)
+                    .collect(Collectors.toList());
+
+            // Получаем последние комментарии модерации для событий
+            List<ModerationComment> moderationComments = moderationCommentRepository.findLastCommentsByEventIds(eventIds);
+            // Создаём маппинг: eventId → ModerationComment
+            Map<Long, ModerationComment> commentsMap = moderationComments.stream()
+                    .collect(Collectors.toMap(
+                            comment -> comment.getEvent().getId(),
+                            Function.identity()
+                    ));
+
+            fullEventDtos = eventList.stream()
+                    .map(event -> {
+                        ModerationComment comment = commentsMap.get(event.getId());
+                        return EventsMapper.toEventFullDto(event, comment);
+                    })
+                    .collect(Collectors.toList());
+        }
+
+        return fullEventDtos;
+    }
+
+    // --- Приватные вспомогательные методы ---
+
+    @Override
     public EventFullDto getUserEventById(Long userId, Long eventId) {
         log.debug("Начинаем поиск события с ID: {} для пользователя с ID: {}", eventId, userId);
 
@@ -341,7 +368,16 @@ public class EventsServiceImpl implements EventsService {
         return toEventFullDto(event, rating);
     }
 
-    // --- Приватные вспомогательные методы ---
+    @Override
+    public List<EventFullDto> getEventsForModeration(int page, int limit) {
+        Pageable pageable = PageRequest.of(page, limit);
+        List<Event> events = eventRepository.findByRequestModerationAndState(
+                Boolean.TRUE, EventState.PENDING, pageable
+        );
+        return events.stream()
+                .map(EventsMapper::toEventFullDto)
+                .collect(Collectors.toList());
+    }
 
     private void validateEventDate(LocalDateTime eventDate) {
         LocalDateTime minEventDate = LocalDateTime.now().plusHours(MIN_HOURS_BEFORE_EVENT);
@@ -424,49 +460,5 @@ public class EventsServiceImpl implements EventsService {
             event.setCategory(category);
         }
         if (request.getEventDate() != null) event.setEventDate(request.getEventDate());
-    }
-
-    @Override
-    public List<EventFullDto> getUserModerationHistory(Long userId, int page, int limit) {
-
-        Pageable pageable = PageRequest.of(page, limit);
-
-        List<Event> eventList = eventRepository.findUserModerationHistory(userId, pageable);
-        List<EventFullDto> fullEventDtos = new ArrayList<>();
-
-        if (!eventList.isEmpty()) {
-            List<Long> eventIds = eventList.stream()
-                    .map(Event::getId)
-                    .collect(Collectors.toList());
-
-            // Получаем последние комментарии модерации для событий
-            List<ModerationComment> moderationComments = moderationCommentRepository.findLastCommentsByEventIds(eventIds);
-            // Создаём маппинг: eventId → ModerationComment
-            Map<Long, ModerationComment> commentsMap = moderationComments.stream()
-                    .collect(Collectors.toMap(
-                            comment -> comment.getEvent().getId(),
-                            Function.identity()
-                    ));
-
-            fullEventDtos = eventList.stream()
-                    .map(event -> {
-                        ModerationComment comment = commentsMap.get(event.getId());
-                        return EventsMapper.toEventFullDto(event, comment);
-                    })
-                    .collect(Collectors.toList());
-        }
-
-        return fullEventDtos;
-    }
-
-    @Override
-    public List<EventFullDto> getEventsForModeration(int page, int limit) {
-        Pageable pageable = PageRequest.of(page, limit);
-        List<Event> events = eventRepository.findByRequestModerationAndState(
-                Boolean.TRUE, EventState.PENDING, pageable
-        );
-        return events.stream()
-                .map(EventsMapper::toEventFullDto)
-                .collect(Collectors.toList());
     }
 }

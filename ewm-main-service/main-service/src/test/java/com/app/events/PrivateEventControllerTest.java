@@ -1,9 +1,17 @@
 package com.app.events;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.hamcrest.Matchers;
+import java.time.LocalDateTime;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.app.categories.Category;
+import com.app.categories.CategoryRepository;
+import com.app.events.dto.UpdateEventUserRequest;
+import com.app.user.User;
+import com.app.user.UserRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.hamcrest.Matchers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -12,20 +20,12 @@ import org.springframework.http.MediaType;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-import com.app.categories.Category;
-import com.app.categories.CategoryRepository;
-import com.app.events.dto.UpdateEventUserRequest;
-import com.app.user.User;
-import com.app.user.UserRepository;
 
-import java.time.LocalDateTime;
-
+import static com.app.common.Constance.FORMATTER;
 import static org.hamcrest.Matchers.containsString;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static com.app.common.Constance.FORMATTER;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -377,7 +377,7 @@ class PrivateEventControllerTest {
                 .andExpect(jsonPath("$.length()").value(10)); // по умолчанию size=10
 
         // When & Then: запрос с явными параметрами пагинации
-        mockMvc.perform(get("/users/{userId}/events",user.getId())
+        mockMvc.perform(get("/users/{userId}/events", user.getId())
                         .param("from", "0")
                         .param("size", "10")
                         .contentType(MediaType.APPLICATION_JSON))

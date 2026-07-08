@@ -1,8 +1,8 @@
 package com.app.events.dto;
 
-import lombok.Data;
 import com.app.categories.CategoryDto;
 import com.app.user.UserShortDto;
+import lombok.Data;
 
 @Data
 public class EventShortDto {

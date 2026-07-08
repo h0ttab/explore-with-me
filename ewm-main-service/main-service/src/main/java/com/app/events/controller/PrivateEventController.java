@@ -1,5 +1,9 @@
 package com.app.events.controller;
 
+import java.util.List;
+
+import com.app.events.dto.*;
+import com.app.events.service.EventsService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Positive;
@@ -7,12 +11,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.app.events.dto.EventFullDto;
-import com.app.events.dto.NewEventDto;
-import com.app.events.dto.UpdateEventUserRequest;
-import com.app.events.service.EventsService;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/users/{userId}/events")

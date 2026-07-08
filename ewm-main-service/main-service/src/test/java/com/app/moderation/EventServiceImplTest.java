@@ -1,29 +1,24 @@
 package com.app.moderation;
 
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+
 import com.app.categories.Category;
-import com.app.events.Event;
-import com.app.events.EventState;
-import com.app.events.EventsRepository;
-import com.app.events.Location;
+import com.app.events.*;
 import com.app.events.dto.EventFullDto;
 import com.app.events.moderation.ModerationComment;
 import com.app.events.moderation.ModerationCommentRepository;
 import com.app.events.service.EventsServiceImpl;
 import com.app.user.User;
-
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.stream.Collectors;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyList;
@@ -33,19 +28,15 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class EventServiceImplTest {
 
-    @InjectMocks
-    private EventsServiceImpl eventService;
-
-    @Mock
-    private EventsRepository eventRepository;
-
-    @Mock
-    private ModerationCommentRepository moderationCommentRepository;
-
     private static final Long USER_ID = 1L;
     private static final int FROM = 0;
     private static final int SIZE = 10;
-
+    @InjectMocks
+    private EventsServiceImpl eventService;
+    @Mock
+    private EventsRepository eventRepository;
+    @Mock
+    private ModerationCommentRepository moderationCommentRepository;
 
     @Test
     void shouldReturnEmptyPageWhenNoEventsFound() {

@@ -1,8 +1,8 @@
 package com.app.subscriptions;
 
-import com.app.events.dto.EventShortDto;
-
 import java.util.List;
+
+import com.app.events.dto.EventShortDto;
 
 public interface SubscriptionService {
 

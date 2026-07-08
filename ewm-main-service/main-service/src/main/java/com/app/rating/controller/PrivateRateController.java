@@ -1,9 +1,9 @@
 package com.app.rating.controller;
 
+import com.app.rating.service.RateService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.app.rating.service.RateService;
 
 @RestController
 @RequestMapping("/users/{userId}/events/{eventId}/rate")

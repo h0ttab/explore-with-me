@@ -1,19 +1,20 @@
 package com.app.events;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
+
+import com.app.events.controller.AdminEventsController;
+import com.app.events.dto.EventFullDto;
+import com.app.events.dto.UpdateEventAdminRequest;
+import com.app.events.service.EventsService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import com.app.events.dto.EventFullDto;
-import com.app.events.dto.UpdateEventAdminRequest;
-import com.app.events.controller.AdminEventsController;
-import com.app.events.service.EventsService;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;

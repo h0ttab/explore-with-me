@@ -1,11 +1,11 @@
 package com.app.comments;
 
-import jakarta.persistence.*;
-import lombok.*;
+import java.time.LocalDateTime;
+
 import com.app.events.Event;
 import com.app.user.User;
-
-import java.time.LocalDateTime;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "comments")

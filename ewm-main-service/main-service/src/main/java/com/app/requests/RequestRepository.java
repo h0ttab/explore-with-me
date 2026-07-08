@@ -1,12 +1,12 @@
 package com.app.requests;
 
+import java.util.List;
+import java.util.Optional;
+
+import com.app.events.EventState;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import com.app.events.EventState;
-
-import java.util.List;
-import java.util.Optional;
 
 public interface RequestRepository extends JpaRepository<ParticipationRequest, Long> {
 

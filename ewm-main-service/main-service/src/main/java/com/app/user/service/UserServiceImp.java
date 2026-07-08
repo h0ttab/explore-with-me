@@ -1,19 +1,15 @@
 package com.app.user.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import com.app.error.exception.ConflictException;
+import com.app.error.exception.NotFoundException;
+import com.app.user.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.app.error.exception.ConflictException;
-import com.app.user.NewUserRequest;
-import com.app.user.UserDto;
-import com.app.error.exception.NotFoundException;
-import com.app.user.User;
-import com.app.user.UserMapper;
-import com.app.user.UserRepository;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Slf4j
 @RequiredArgsConstructor

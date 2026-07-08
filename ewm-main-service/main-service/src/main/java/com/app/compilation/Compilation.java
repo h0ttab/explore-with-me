@@ -1,11 +1,11 @@
 package com.app.compilation;
 
-import jakarta.persistence.*;
-import lombok.*;
-import com.app.events.Event;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import com.app.events.Event;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "compilations")

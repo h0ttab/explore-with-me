@@ -1,11 +1,11 @@
 package com.app.categories;
 
+import java.util.List;
+
+import com.app.categories.service.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.app.categories.service.CategoryService;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/categories")

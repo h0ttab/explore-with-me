@@ -1,10 +1,10 @@
 package com.app.comments;
 
-import org.springframework.stereotype.Component;
+import java.time.LocalDateTime;
+
 import com.app.events.Event;
 import com.app.user.User;
-
-import java.time.LocalDateTime;
+import org.springframework.stereotype.Component;
 
 @Component
 public class CommentMapper {

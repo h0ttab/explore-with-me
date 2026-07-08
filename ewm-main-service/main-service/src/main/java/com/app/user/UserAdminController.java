@@ -1,5 +1,9 @@
 package com.app.user;
 
+import java.util.List;
+
+import com.app.error.exception.NotFoundException;
+import com.app.user.service.UserService;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
@@ -10,10 +14,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
-import com.app.error.exception.NotFoundException;
-import com.app.user.service.UserService;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/admin/users")
@@ -28,9 +28,9 @@ public class UserAdminController {
      * Создаёт нового пользователя через административный API.
      *
      * @param request DTO с данными нового пользователя (имя и email).
-     *               Обязательные поля:
-     *               - name: не должно быть пустым, длина от 1 до 255 символов
-     *               - email: должен быть корректным email-адресом
+     *                Обязательные поля:
+     *                - name: не должно быть пустым, длина от 1 до 255 символов
+     *                - email: должен быть корректным email-адресом
      * @return ResponseEntity с UserDto и HTTP‑статусом 201 (CREATED)
      * @throws MethodArgumentNotValidException если данные не прошли валидацию
      */
@@ -51,12 +51,12 @@ public class UserAdminController {
     /**
      * Получает список пользователей по заданным критериям.
      *
-     * @param ids необязательный список ID пользователей для фильтрации.
-     *            Если не указан — возвращаются все пользователи.
+     * @param ids    необязательный список ID пользователей для фильтрации.
+     *               Если не указан — возвращаются все пользователи.
      * @param offset индекс начала выборки (нумерация с 0).
-     *             Минимальное значение: 0.
-     * @param size размер страницы результатов.
-     *            Минимальное значение: 1.
+     *               Минимальное значение: 0.
+     * @param size   размер страницы результатов.
+     *               Минимальное значение: 1.
      * @return список UserDto, соответствующий критериям поиска
      * @throws ConstraintViolationException если параметры не прошли валидацию
      */
@@ -84,7 +84,7 @@ public class UserAdminController {
      *
      * @param userId уникальный идентификатор пользователя.
      *               Должен быть положительным числом (> 0)
-     * @throws NotFoundException если пользователь с указанным ID не найден
+     * @throws NotFoundException            если пользователь с указанным ID не найден
      * @throws ConstraintViolationException если ID не прошёл валидацию
      */
     @ResponseStatus(HttpStatus.NO_CONTENT)

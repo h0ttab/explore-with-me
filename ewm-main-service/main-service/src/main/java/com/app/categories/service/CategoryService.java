@@ -1,8 +1,8 @@
 package com.app.categories.service;
 
-import com.app.categories.CategoryDto;
-
 import java.util.List;
+
+import com.app.categories.CategoryDto;
 
 public interface CategoryService {
     List<CategoryDto> getCategories(Integer from, Integer size);

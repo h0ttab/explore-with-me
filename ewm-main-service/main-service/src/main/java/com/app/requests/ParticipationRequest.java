@@ -1,12 +1,12 @@
 package com.app.requests;
 
+import java.time.LocalDateTime;
+
+import com.app.events.Event;
+import com.app.events.EventState;
+import com.app.user.User;
 import jakarta.persistence.*;
 import lombok.*;
-import com.app.events.EventState;
-import com.app.events.Event;
-import com.app.user.User;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "requests", uniqueConstraints = {
