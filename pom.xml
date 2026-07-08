@@ -14,12 +14,11 @@
     <modules>
         <module>ewm-stats-service</module>
         <module>ewm-main-service</module>
-        <module>ewm-main-service/main-client</module>
         <module>ewm-main-service/main-dto</module>
         <module>ewm-main-service/main-service</module>
     </modules>
 
-    <groupId>ru.practicum</groupId>
+    <groupId>com.app</groupId>
     <artifactId>explore-with-me</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
